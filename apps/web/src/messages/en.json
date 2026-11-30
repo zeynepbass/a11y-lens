@@ -10,7 +10,11 @@
     "source": "Source code",
     "language": "Language",
     "theme": "Theme",
-    "themes": { "system": "System", "light": "Light", "dark": "Dark" },
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "footer": "Open source, free, no account. Scans are stored only in your own browser.",
     "credit": "Rules are powered by axe-core, licensed under MPL-2.0."
   },
@@ -78,7 +82,11 @@
       "keyboard": "Mapping the keyboard order",
       "scoring": "Calculating the score"
     },
-    "states": { "done": "Done", "active": "Running", "waiting": "Waiting" },
+    "states": {
+      "done": "Done",
+      "active": "Running",
+      "waiting": "Waiting"
+    },
     "retry": "Try again",
     "back": "Enter another address",
     "errors": {
@@ -136,7 +144,12 @@
     "review": "Needs review",
     "scoreLabel": "Accessibility score {value} out of 100. {grade}.",
     "scoreCaption": "/ 100",
-    "grades": { "excellent": "Excellent", "good": "Good", "fair": "Needs work", "poor": "Poor" },
+    "grades": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Needs work",
+      "poor": "Poor"
+    },
     "howScore": "How is the score calculated?",
     "summary": "Summary",
     "principles": "By principle",
@@ -285,7 +298,8 @@
     "removeLabel": "Delete the scan of {title} from {date}",
     "compare": "Compare selected",
     "selection": "{count} / 2 scans selected",
-    "untitled": "Untitled page"
+    "untitled": "Untitled page",
+    "start": "Start the first scan"
   },
   "compare": {
     "title": "Comparison",
