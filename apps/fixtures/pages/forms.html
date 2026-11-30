@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form sorunları</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        font:
+          18px/1.6 Verdana,
+          sans-serif;
+        color: #1a1a1a;
+        background: #ffffff;
+      }
+      main {
+        max-width: 760px;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        margin: 0 0 16px;
+        padding: 10px;
+        font: inherit;
+        border: 1px solid #555555;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kayıt formu</h1>
+      <form>
+        <input type="text" placeholder="Ad soyad" autocomplete="isim" />
+        <span>E-posta</span>
+        <input type="email" />
+        <select>
+          <option>İstanbul</option>
+          <option>İzmir</option>
+        </select>
+        <input type="checkbox" />
+        <label for="telefon">Telefon</label>
+        <label for="telefon">Cep telefonu</label>
+        <input id="telefon" type="tel" title="Telefon numarası" />
+        <textarea rows="3"></textarea>
+        <button type="submit"></button>
+      </form>
+    </main>
+  </body>
+</html>

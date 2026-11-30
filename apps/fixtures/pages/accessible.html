@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kuytu Kahve – Erişilebilir sürüm</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          18px/1.6 Verdana,
+          sans-serif;
+        color: #24180f;
+        background: #fffaf2;
+      }
+      header,
+      main,
+      footer {
+        padding: 24px 40px;
+      }
+      header {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        border-bottom: 2px solid #24180f;
+      }
+      nav ul {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      a {
+        color: #7a3410;
+        display: inline-block;
+        padding: 6px 0;
+      }
+      :focus-visible {
+        outline: 4px solid #1f4fd8;
+        outline-offset: 3px;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 16px;
+        top: 16px;
+        background: #ffffff;
+        padding: 12px;
+      }
+      img {
+        width: 320px;
+        height: 210px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      button {
+        font: inherit;
+        background: #1d5c41;
+        color: #ffffff;
+        border: 0;
+        border-radius: 8px;
+        padding: 12px 20px;
+      }
+      input {
+        font: inherit;
+        padding: 12px;
+        border: 2px solid #24180f;
+        border-radius: 8px;
+      }
+      .fields {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      label {
+        display: block;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe atla</a>
+    <header>
+      <p><strong>Kuytu Kahve</strong></p>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="#cekirdek">Çekirdekler</a></li>
+          <li><a href="#bulten">Bülten</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="icerik" tabindex="-1">
+      <h1>Sabahın ilk yudumu, yavaşça</h1>
+      <p>Küçük partiler hâlinde kavrulan, tek çiftlikten gelen çekirdekler.</p>
+      <h2 id="cekirdek">Bu haftanın çekirdekleri</h2>
+      <h3>Etiyopya Guji</h3>
+      <img
+        src="assets/etiyopya.jpg"
+        alt="Turuncu etiketli kraft kahve paketi ve yanında dolu bir fincan"
+      />
+      <p>Şeftali, bergamot ve bal notaları. 420 ₺</p>
+      <button type="button">Etiyopya Guji: sepete ekle</button>
+      <h2 id="bulten">Bülten</h2>
+      <form class="fields">
+        <div>
+          <label for="eposta">E-posta</label>
+          <input id="eposta" type="email" autocomplete="email" />
+        </div>
+        <button type="submit">Katıl</button>
+      </form>
+    </main>
+    <footer><p>© Kuytu Kahve</p></footer>
+  </body>
+</html>
