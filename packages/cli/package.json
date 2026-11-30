@@ -1,7 +1,6 @@
 {
   "name": "a11y-lens",
   "version": "1.0.0",
-  "private": true,
   "license": "MIT",
   "author": "Zeynep Baş",
   "type": "module",
@@ -24,5 +23,19 @@
   "dependencies": {
     "axe-core": "4.14.1",
     "playwright-core": "1.65.1"
-  }
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeynepbass/a11y-lens.git"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "axe-core",
+    "cli"
+  ]
 }

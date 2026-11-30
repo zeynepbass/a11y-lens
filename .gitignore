@@ -20,3 +20,4 @@ apps/fixtures/src/bundle.json
 .c[l]aude/
 C[Ll]AUDE.md
 !packages/browser-data/dist/
+packages/cli/LICENSE
