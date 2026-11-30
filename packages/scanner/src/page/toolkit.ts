@@ -187,7 +187,7 @@ export const installToolkit = (): void => {
     [...document.querySelectorAll<HTMLElement>('body *')]
       .filter(
         (element) =>
-          typeof element.onclick === 'function' &&
+          (typeof element.onclick === 'function' || element.hasAttribute('onclick')) &&
           isExposed(element) &&
           element.closest(interactiveQuery) === null &&
           element.querySelector(interactiveQuery) === null,
