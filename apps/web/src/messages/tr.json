@@ -10,7 +10,11 @@
     "source": "Kaynak kod",
     "language": "Dil",
     "theme": "Tema",
-    "themes": { "system": "Sistem", "light": "Açık", "dark": "Koyu" },
+    "themes": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
     "footer": "Açık kaynak, ücretsiz ve üyeliksiz. Taramalar yalnızca sizin tarayıcınızda saklanır.",
     "credit": "Kural motoru olarak MPL-2.0 lisanslı axe-core kullanılır."
   },
@@ -78,11 +82,18 @@
       "keyboard": "Klavye haritası çıkarılıyor",
       "scoring": "Skor hesaplanıyor"
     },
-    "states": { "done": "Tamam", "active": "Sürüyor", "waiting": "Bekliyor" },
+    "states": {
+      "done": "Tamam",
+      "active": "Sürüyor",
+      "waiting": "Bekliyor"
+    },
     "retry": "Yeniden dene",
     "back": "Başka bir adres gir",
     "errors": {
-      "invalid-url": { "title": "Adres geçersiz", "text": "Adresi kontrol edip yeniden deneyin." },
+      "invalid-url": {
+        "title": "Adres geçersiz",
+        "text": "Adresi kontrol edip yeniden deneyin."
+      },
       "blocked-url": {
         "title": "Bu adres engellendi",
         "text": "Adres ya da yönlendirdiği yer özel bir ağda. Sunucunun iç ağa erişmesini önlemek için bu istekler durdurulur. Yerel sayfaları komut satırı aracıyla tarayabilirsiniz."
@@ -133,7 +144,12 @@
     "review": "Elle bakılacak",
     "scoreLabel": "Erişilebilirlik skoru 100 üzerinden {value}. {grade}.",
     "scoreCaption": "/ 100",
-    "grades": { "excellent": "Çok iyi", "good": "İyi", "fair": "Geliştirilmeli", "poor": "Zayıf" },
+    "grades": {
+      "excellent": "Çok iyi",
+      "good": "İyi",
+      "fair": "Geliştirilmeli",
+      "poor": "Zayıf"
+    },
     "howScore": "Skor nasıl hesaplanıyor?",
     "summary": "Özet",
     "principles": "İlkelere göre",
@@ -282,7 +298,8 @@
     "removeLabel": "{title}, {date} taramasını sil",
     "compare": "Seçilenleri karşılaştır",
     "selection": "{count} / 2 tarama seçildi",
-    "untitled": "Başlıksız sayfa"
+    "untitled": "Başlıksız sayfa",
+    "start": "İlk taramayı başlat"
   },
   "compare": {
     "title": "Karşılaştırma",
