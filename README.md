@@ -139,14 +139,14 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npx --yes playwright-core@1.65.1 install --with-deps chromium
       - run: >
           npx --yes https://github.com/zeynepbass/a11y-lens/releases/latest/download/a11y-lens-cli.tgz
           https://example.com --threshold 90 --format html --output rapor.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: erisilebilirlik-raporu
