@@ -1,0 +1,28 @@
+{
+  "name": "@a11y-lens/extension",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "zip": "node scripts/zip.mjs"
+  },
+  "dependencies": {
+    "@a11y-lens/core": "workspace:*",
+    "@a11y-lens/ui": "workspace:*",
+    "axe-core": "4.14.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.9",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "fflate": "0.8.3",
+    "vite": "8.4.0"
+  }
+}

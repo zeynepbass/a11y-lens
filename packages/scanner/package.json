@@ -1,0 +1,20 @@
+{
+  "name": "@a11y-lens/scanner",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@a11y-lens/core": "workspace:*",
+    "@sparticuz/chromium": "158.0.0",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.1"
+  }
+}

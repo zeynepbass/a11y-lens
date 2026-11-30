@@ -18,4 +18,5 @@ next-env.d.ts
 reports/
 apps/fixtures/src/bundle.json
 .c[l]aude/
-C[L]AUDE.md
+C[Ll]AUDE.md
+!packages/browser-data/dist/

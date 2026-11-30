@@ -1,0 +1,24 @@
+{
+  "allowed": ["MIT", "Apache-2.0", "BSD", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "ISC", "MPL-2.0"],
+  "developmentOnlyExceptions": {
+    "@isaacs/nonrecursive-glob-match": "BlueOak-1.0.0",
+    "argparse": "Python-2.0",
+    "caniuse-lite": "CC-BY-4.0",
+    "chownr": "BlueOak-1.0.0",
+    "common-ancestor-path": "BlueOak-1.0.0",
+    "glob": "BlueOak-1.0.0",
+    "graceful-fs": "BlueOak-1.0.0",
+    "isexe": "BlueOak-1.0.0",
+    "language-subtag-registry": "CC0-1.0",
+    "lru-cache": "BlueOak-1.0.0",
+    "minimatch": "BlueOak-1.0.0",
+    "minipass": "BlueOak-1.0.0",
+    "minipass-flush": "BlueOak-1.0.0",
+    "path-scurry": "BlueOak-1.0.0",
+    "spdx-exceptions": "CC-BY-3.0",
+    "spdx-license-ids": "CC0-1.0",
+    "spdx-ranges": "MIT AND CC-BY-3.0",
+    "tar": "BlueOak-1.0.0",
+    "yallist": "BlueOak-1.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@a11y-lens/fixtures",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node scripts/bundle.mjs",
+    "dev": "node scripts/serve.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
