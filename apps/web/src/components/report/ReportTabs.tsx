@@ -6,11 +6,15 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { isReportTab, useReportStore, type ReportTab } from '@/client/stores';
 import { IssuesPanel } from './IssuesPanel';
+import { KeyboardPanel } from './KeyboardPanel';
 
 const panels: readonly Readonly<{
   tab: ReportTab;
   render: (report: Report) => TabItem['content'];
-}>[] = [{ tab: 'issues', render: (report) => <IssuesPanel report={report} /> }];
+}>[] = [
+  { tab: 'issues', render: (report) => <IssuesPanel report={report} /> },
+  { tab: 'keyboard', render: (report) => <KeyboardPanel report={report} /> },
+];
 
 export const ReportTabs = ({ report }: { report: Report }) => {
   const translate = useTranslations('report.tabs');
