@@ -13,7 +13,7 @@ export const KeyboardPanel = ({ report }: { report: Report }) => {
   if (report.partial) return <Notice title={translate('unavailable')} />;
 
   return (
-    <section aria-labelledby="keyboard-title" className="grid gap-6">
+    <section aria-labelledby="keyboard-title" className="grid grid-cols-1 gap-6">
       <div>
         <h2 id="keyboard-title" className="text-[length:var(--text-xl)] font-bold">
           {translate('title')}

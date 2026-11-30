@@ -97,7 +97,7 @@ const MethodPage = async ({ params }: PageProps<'/[locale]/method'>) => {
         <div
           className="scroll-region mt-4 border-0"
           role="region"
-          aria-labelledby="coverage-title"
+          aria-label={translate('coverageTable')}
           tabIndex={0}
         >
           <table className="data-table">

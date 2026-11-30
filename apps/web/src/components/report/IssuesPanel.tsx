@@ -40,7 +40,7 @@ export const IssuesPanel = ({ report }: { report: Report }) => {
           >
             {principleNames[group.principle][locale]}
           </h2>
-          <div className="grid gap-6">
+          <div className="grid grid-cols-1 gap-6">
             {group.issues.map((issue) => (
               <IssueCard key={issue.ruleId} issue={issue} />
             ))}

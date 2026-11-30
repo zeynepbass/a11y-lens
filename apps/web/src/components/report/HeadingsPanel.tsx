@@ -39,7 +39,7 @@ export const HeadingsPanel = ({ report }: { report: Report }) => {
   const outline = buildHeadingOutline(report.headings);
 
   return (
-    <section aria-labelledby="headings-title" className="grid gap-6">
+    <section aria-labelledby="headings-title" className="grid grid-cols-1 gap-6">
       <div>
         <h2 id="headings-title" className="text-[length:var(--text-xl)] font-bold">
           {translate('title')}

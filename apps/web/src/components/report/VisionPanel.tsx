@@ -37,7 +37,7 @@ export const VisionPanel = ({ report }: { report: Report }) => {
   const selectedName = visionNames[selected][locale];
 
   return (
-    <section aria-labelledby="vision-title" className="grid gap-6">
+    <section aria-labelledby="vision-title" className="grid grid-cols-1 gap-6">
       <VisionFilters />
       <div>
         <h2 id="vision-title" className="text-[length:var(--text-xl)] font-bold">

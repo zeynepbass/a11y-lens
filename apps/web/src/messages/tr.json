@@ -220,7 +220,8 @@
     },
     "legend": "Açıklama",
     "legendOk": "Görünür odak",
-    "legendProblem": "Sorunlu durak (kare ve ünlem)"
+    "legendProblem": "Sorunlu durak (kare ve ünlem)",
+    "mapRegion": "Klavye haritası görseli"
   },
   "headings": {
     "title": "Başlık ağacı",
@@ -331,7 +332,8 @@
     "coverageLead": "Kural kataloğundaki her kuralın bağlı olduğu madde.",
     "criterion": "Madde",
     "level": "Düzey",
-    "rules": "Kural sayısı"
+    "rules": "Kural sayısı",
+    "coverageTable": "Madde tablosu"
   },
   "errors": {
     "notFoundTitle": "Sayfa bulunamadı",

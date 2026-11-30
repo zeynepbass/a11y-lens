@@ -20,8 +20,12 @@ export const resolveTheme = (choice: ThemeChoice): 'light' | 'dark' => {
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
-export const applyTheme = (choice: ThemeChoice): void => {
+export const showTheme = (choice: ThemeChoice): void => {
   document.documentElement.dataset.theme = resolveTheme(choice);
+};
+
+export const applyTheme = (choice: ThemeChoice): void => {
+  showTheme(choice);
   try {
     localStorage.setItem(themeStorageKey, choice);
   } catch {

@@ -6,6 +6,7 @@ import {
   applyTheme,
   isThemeChoice,
   readThemeChoice,
+  showTheme,
   themeChoices,
   type ThemeChoice,
 } from '@/client/theme';
@@ -31,9 +32,10 @@ export const ThemeSelect = () => {
   const choice = useSyncExternalStore(subscribe, readThemeChoice, serverChoice);
 
   useEffect(() => {
+    showTheme(choice);
     if (choice !== 'system') return undefined;
     const preference = matchMedia('(prefers-color-scheme: dark)');
-    const follow = (): void => applyTheme('system');
+    const follow = (): void => showTheme('system');
     preference.addEventListener('change', follow);
     return () => preference.removeEventListener('change', follow);
   }, [choice]);

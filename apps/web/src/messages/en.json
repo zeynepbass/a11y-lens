@@ -220,7 +220,8 @@
     },
     "legend": "Legend",
     "legendOk": "Visible focus",
-    "legendProblem": "Problem stop (square with exclamation mark)"
+    "legendProblem": "Problem stop (square with exclamation mark)",
+    "mapRegion": "Keyboard map image"
   },
   "headings": {
     "title": "Heading tree",
@@ -331,7 +332,8 @@
     "coverageLead": "The criterion that each rule in the catalog maps to.",
     "criterion": "Criterion",
     "level": "Level",
-    "rules": "Rules"
+    "rules": "Rules",
+    "coverageTable": "Criteria table"
   },
   "errors": {
     "notFoundTitle": "Page not found",
