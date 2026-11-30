@@ -1,4 +1,4 @@
-name: Release
+name: Sürüm
 
 on:
   push:
@@ -18,18 +18,18 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - name: Install
+      - name: Bağımlılıkları kur
         run: pnpm install --frozen-lockfile
-      - name: Build extension
+      - name: Eklentiyi derle
         run: pnpm --filter @a11y-lens/extension build && pnpm --filter @a11y-lens/extension zip
         env:
           VITE_WEB_URL: ${{ vars.A11Y_LENS_WEB_URL || 'http://localhost:3000' }}
-      - name: Build CLI
+      - name: CLI aracını derle
         run: pnpm --filter a11y-lens build
-      - name: Pack CLI
+      - name: CLI aracını paketle
         working-directory: packages/cli
         run: pnpm pack --out a11y-lens-cli.tgz
-      - name: Publish release
-        run: gh release create "$GITHUB_REF_NAME" apps/extension/a11y-lens-extension.zip packages/cli/a11y-lens-cli.tgz --title "$GITHUB_REF_NAME" --generate-notes
+      - name: Sürümü yayımla
+        run: gh release create "$GITHUB_REF_NAME" apps/extension/a11y-lens-extension.zip packages/cli/a11y-lens-cli.tgz --title "$GITHUB_REF_NAME" --notes "Chrome eklentisi (zip) ve komut satırı aracı (tgz). Kullanım koşulları için LICENSE dosyasına bakın."
         env:
           GH_TOKEN: ${{ github.token }}

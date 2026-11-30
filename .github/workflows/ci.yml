@@ -1,4 +1,4 @@
-name: CI
+name: Sürekli entegrasyon
 
 on:
   push:
@@ -23,27 +23,27 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - name: Install
+      - name: Bağımlılıkları kur
         run: pnpm install --frozen-lockfile
-      - name: Check clean sources
+      - name: Temiz kod denetimi
         run: pnpm check-clean
-      - name: Check licenses
+      - name: Lisans denetimi
         run: pnpm check-licenses
-      - name: Lint
+      - name: Kod biçimi ve lint
         run: pnpm lint
-      - name: Typecheck
+      - name: Tip denetimi
         run: pnpm typecheck
-      - name: Install Chromium
+      - name: Chromium kur
         run: pnpm exec playwright install --with-deps chromium
-      - name: Test with coverage
+      - name: Testler ve kapsam
         run: pnpm test:coverage
-      - name: Compare coverage badge
+      - name: Kapsam rozetini karşılaştır
         run: node scripts/coverage-badge.mjs
-      - name: Build
+      - name: Derle
         run: pnpm build
-      - name: End-to-end tests
+      - name: Uçtan uca testler
         run: pnpm e2e
-      - name: Upload Playwright report
+      - name: Playwright raporunu yükle
         if: failure()
         uses: actions/upload-artifact@v7
         with:
@@ -61,11 +61,11 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - name: Install
+      - name: Bağımlılıkları kur
         run: pnpm install --frozen-lockfile
-      - name: Install system libraries
+      - name: Sistem kitaplıklarını kur
         run: pnpm exec playwright install-deps chromium
-      - name: Scan fixtures with the serverless Chromium
+      - name: Örnek sayfaları sunucusuz Chromium ile tara
         run: pnpm exec vitest run packages/scanner/test/fixtures.test.ts
         env:
           A11Y_LENS_BROWSER: serverless

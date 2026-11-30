@@ -1,4 +1,4 @@
-name: Self audit
+name: Öz denetim
 
 on:
   push:
@@ -19,15 +19,15 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - name: Install
+      - name: Bağımlılıkları kur
         run: pnpm install --frozen-lockfile
-      - name: Install Chromium
+      - name: Chromium kur
         run: pnpm exec playwright install --with-deps chromium
-      - name: Build
+      - name: Derle
         run: pnpm --filter @a11y-lens/web --filter a11y-lens build
-      - name: Audit the web application with its own CLI
+      - name: Web uygulamasını kendi CLI aracıyla denetle
         run: pnpm self-audit
-      - name: Upload reports
+      - name: Raporları yükle
         if: always()
         uses: actions/upload-artifact@v7
         with:
