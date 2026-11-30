@@ -1,10 +1,11 @@
 {
   "name": "a11y-lens",
-  "version": "1.0.0",
-  "license": "MIT",
+  "version": "1.0.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Zeynep Baş",
   "type": "module",
-  "description": "Web accessibility auditor for the command line",
+  "description": "Komut satırından web erişilebilirliği denetimi",
   "bin": {
     "a11y-lens": "./dist/index.js"
   },

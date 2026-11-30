@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "a11y-lens",
-    "description": "Web sayfalarını gerçek bir tarayıcıda açıp WCAG 2.2 maddelerine göre denetleyen açık kaynak araç.",
+    "description": "Web sayfalarını gerçek bir tarayıcıda açıp WCAG 2.2 maddelerine göre denetleyen araç.",
     "skip": "İçeriğe atla",
     "nav": "Ana menü",
     "home": "Denetle",
@@ -15,7 +15,7 @@
       "light": "Açık",
       "dark": "Koyu"
     },
-    "footer": "Açık kaynak, ücretsiz ve üyeliksiz. Taramalar yalnızca sizin tarayıcınızda saklanır.",
+    "footer": "Ücretsiz ve üyeliksiz. Taramalar yalnızca sizin tarayıcınızda saklanır.",
     "credit": "Kural motoru olarak MPL-2.0 lisanslı axe-core kullanılır."
   },
   "home": {
@@ -319,7 +319,7 @@
   },
   "method": {
     "title": "Skor nasıl hesaplanıyor",
-    "lead": "Skor yüzden başlar ve bulunan her sorun türü için azalır. Formül kaynak kodda açıktır.",
+    "lead": "Skor yüzden başlar ve bulunan her sorun türü için azalır. Formül aşağıdadır.",
     "stepsTitle": "Üç adım",
     "step1": "Her sorun türünün bir ağırlığı vardır. İyi uygulama önerileri yarım ağırlıkla sayılır.",
     "step2": "Aynı sorun çok öğede tekrarlanıyorsa ceza logaritmik artar: 4 öğe, tek öğenin iki katı; 16 öğe üç katıdır.",

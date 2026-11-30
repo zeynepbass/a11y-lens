@@ -15,11 +15,12 @@ import {
   ToggleChip,
 } from '..';
 
-const meta: Meta = { title: 'Components' };
+const meta: Meta = { title: 'Bileşenler' };
 
 export default meta;
 
 export const Buttons: StoryObj = {
+  name: 'Düğmeler',
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       <Button variant="primary">Tara</Button>
@@ -31,6 +32,7 @@ export const Buttons: StoryObj = {
 };
 
 export const Severities: StoryObj = {
+  name: 'Ciddiyet',
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {severities.map((severity) => (
@@ -41,6 +43,7 @@ export const Severities: StoryObj = {
 };
 
 export const Score: StoryObj = {
+  name: 'Skor',
   render: () => <ScoreRing value={82} label="Skor 82 / 100" caption="/ 100" />,
 };
 
@@ -59,9 +62,10 @@ const TabsExample = () => {
   );
 };
 
-export const TabSet: StoryObj = { render: () => <TabsExample /> };
+export const TabSet: StoryObj = { name: 'Sekmeler', render: () => <TabsExample /> };
 
 export const Code: StoryObj = {
+  name: 'Kod',
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <CodeBlock title="Hatalı kod" tone="bad" code={'<img src="kahve.jpg">'} />
@@ -77,6 +81,7 @@ export const Code: StoryObj = {
 };
 
 export const Field: StoryObj = {
+  name: 'Alan',
   render: () => (
     <div style={{ display: 'grid', gap: '2rem' }}>
       <TextField label="Sayfa adresi" hint="https ile başlayan bir adres" />
@@ -86,6 +91,7 @@ export const Field: StoryObj = {
 };
 
 export const Progress: StoryObj = {
+  name: 'İlerleme',
   render: () => (
     <ProgressSteps
       steps={[
@@ -98,6 +104,7 @@ export const Progress: StoryObj = {
 };
 
 export const Notices: StoryObj = {
+  name: 'Bildirimler',
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <Notice title="Bilgi">Bu rapor bir özet bağlantısından açıldı.</Notice>
@@ -116,9 +123,10 @@ const ToggleExample = () => {
   );
 };
 
-export const Toggles: StoryObj = { render: () => <ToggleExample /> };
+export const Toggles: StoryObj = { name: 'Filtreler', render: () => <ToggleExample /> };
 
 export const Small: StoryObj = {
+  name: 'Etiket ve renk',
   render: () => (
     <div style={{ display: 'flex', gap: '1rem' }}>
       <Tag>WCAG 1.4.3</Tag>

@@ -8,7 +8,7 @@ Yalnızca MIT, Apache-2.0, BSD, ISC ve MPL-2.0 kabul ediliyor. Next.js’in `sha
 
 ## Karar
 
-`sharp` pnpm override ile kaldırıldı ve görsel iyileştirme kapatıldı. `caniuse-lite` yerine Next.js’in gerçekten okuduğu arayüzü sağlayan yerel MIT paketi (`packages/browser-data`) bağlandı. Üretim bağımlılıklarında hiçbir istisna yoktur. Geliştirme araçlarının dolaylı bağımlılıkları için `scripts/license-policy.json` içinde adıyla sayılan kısa bir liste vardır.
+`sharp` pnpm override ile kaldırıldı ve görsel iyileştirme kapatıldı. `caniuse-lite` yerine Next.js’in gerçekten okuduğu arayüzü sağlayan yerel paket (`packages/browser-data`) bağlandı. Üretim bağımlılıklarında hiçbir istisna yoktur. Geliştirme araçlarının dolaylı bağımlılıkları için `scripts/license-policy.json` içinde adıyla sayılan kısa bir liste vardır.
 
 ## Sonuçlar
 

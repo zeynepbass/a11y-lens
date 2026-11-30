@@ -1,12 +1,12 @@
 # a11y-lens
 
-Bir web sayfasını gerçek bir tarayıcıda açıp WCAG 2.2 maddelerine göre denetleyen, klavyeyle gezen ve düzeltme öneren açık kaynak erişilebilirlik aracı.
+Bir web sayfasını gerçek bir tarayıcıda açıp WCAG 2.2 maddelerine göre denetleyen, klavyeyle gezen ve düzeltme öneren erişilebilirlik aracı.
 
-[![CI](https://github.com/zeynepbass/a11y-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/zeynepbass/a11y-lens/actions/workflows/ci.yml)
-[![Self audit](https://github.com/zeynepbass/a11y-lens/actions/workflows/self-audit.yml/badge.svg)](https://github.com/zeynepbass/a11y-lens/actions/workflows/self-audit.yml)
-[![Self audit skoru](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzeynepbass%2Fa11y-lens%2Fmain%2Fdocs%2Fbadges%2Fself-audit.json)](scripts/self-audit.mjs)
+[![Sürekli entegrasyon](https://github.com/zeynepbass/a11y-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/zeynepbass/a11y-lens/actions/workflows/ci.yml)
+[![Öz denetim](https://github.com/zeynepbass/a11y-lens/actions/workflows/self-audit.yml/badge.svg)](https://github.com/zeynepbass/a11y-lens/actions/workflows/self-audit.yml)
+[![Öz denetim skoru](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzeynepbass%2Fa11y-lens%2Fmain%2Fdocs%2Fbadges%2Fself-audit.json)](scripts/self-audit.mjs)
 [![Kapsam](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzeynepbass%2Fa11y-lens%2Fmain%2Fdocs%2Fbadges%2Fcoverage.json)](scripts/coverage-badge.mjs)
-[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-1f4fd8)](LICENSE)
+[![Lisans: tüm hakları saklıdır](https://img.shields.io/badge/lisans-tescilli-1f4fd8)](LICENSE)
 
 ![Kuytu Kahve örnek sayfasının denetim raporu](docs/screenshots/report-light.png)
 
@@ -117,7 +117,7 @@ npx playwright-core@1.65.1 install chromium
 npx --yes https://github.com/zeynepbass/a11y-lens/releases/latest/download/a11y-lens-cli.tgz https://example.com --threshold 90 --format html --output rapor.html
 ```
 
-Paket npm’e yayımlandığında aynı komut `npx a11y-lens https://site.com --threshold 90 --format html` olur. Depo içinden `pnpm scan <url>` kullanılabilir.
+Depo içinden `pnpm scan <url>` kullanılabilir.
 
 | Seçenek                       | Açıklama                                     |
 | ----------------------------- | -------------------------------------------- |
@@ -133,7 +133,7 @@ Paket npm’e yayımlandığında aynı komut `npx a11y-lens https://site.com --
 ### GitHub Actions örneği
 
 ```yaml
-name: Accessibility
+name: Erişilebilirlik
 on: [push]
 jobs:
   audit:
@@ -233,7 +233,7 @@ packages/
   scanner/        Playwright tarayıcısı, korumalı vekil, klavye yürüyüşü
   ui/             Tasarım token’ları, bileşenler, Storybook
   cli/            Komut satırı aracı
-  browser-data/   Next.js için MIT lisanslı tarayıcı verisi arayüzü
+  browser-data/   Next.js için yerel tarayıcı verisi arayüzü
 docs/             ADR’ler, kural belgeleri, ekran görüntüleri, rozetler
 e2e/              Playwright testleri
 scripts/          Denetim ve üretim betikleri
@@ -253,10 +253,13 @@ scripts/          Denetim ve üretim betikleri
 - [0010. Örnek sayfalar ağa çıkmadan taranır](docs/adr/0010-sanal-fixture-sunucusu.md)
 - [0011. Yorumsuz kod ve temizlik denetimi](docs/adr/0011-yorumsuz-kod.md)
 - [0012. Bellek içi hız ve eşzamanlılık sınırı](docs/adr/0012-hiz-siniri.md)
+- [0013. Tescilli lisans ve Türkçe öncelik](docs/adr/0013-tescilli-lisans.md)
 
 ## Lisans
 
-[MIT](LICENSE), Zeynep Baş.
+Telif Hakkı (c) 2026 Zeynep Baş. Tüm hakları saklıdır. Yazılım tescillidir; kullanım izni talepleri hak sahibine yazılı olarak iletilmelidir. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
+
+Üçüncü taraf bileşenler kendi lisanslarına tabidir.
 
 ### Teşekkür
 

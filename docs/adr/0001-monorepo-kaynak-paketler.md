@@ -12,4 +12,4 @@ Web, eklenti ve CLI aynı motoru kullanıyor. Her paketi ayrı derlemek hem yava
 
 ## Sonuçlar
 
-Ara derleme adımı yok. Bu paketler tek başına npm’e yayımlanamaz; yalnızca CLI tek dosya olarak paketlenir.
+Ara derleme adımı yok. Paketler npm’e yayımlanmaz; yalnızca CLI tek dosya olarak paketlenip sürüme eklenir.

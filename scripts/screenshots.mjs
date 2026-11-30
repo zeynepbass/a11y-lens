@@ -19,7 +19,7 @@ const waitUntilReady = async () => {
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
   }
-  throw new Error('The web application did not start');
+  throw new Error('Web uygulaması başlatılamadı');
 };
 
 const save = async (page, name) => {

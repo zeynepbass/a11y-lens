@@ -51,5 +51,4 @@ export const texts = {
   },
 } as const;
 
-export const detectLocale = (language: string): Locale =>
-  language.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+export const defaultLocale: Locale = 'tr';

@@ -5,9 +5,9 @@ import '@a11y-lens/ui/styles/components.css';
 import './panel.css';
 import { createRoot } from 'react-dom/client';
 import { Panel } from './Panel';
-import { detectLocale } from './texts';
+import { defaultLocale } from './texts';
 
-const locale = detectLocale(navigator.language);
+const locale = defaultLocale;
 const preference = matchMedia('(prefers-color-scheme: dark)');
 
 const applyTheme = (): void => {
