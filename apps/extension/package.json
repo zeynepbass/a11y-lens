@@ -6,16 +6,18 @@
   "author": "Zeynep Baş",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vite build --config vite.content.config.ts",
     "typecheck": "tsc -p tsconfig.json",
     "zip": "node scripts/zip.mjs"
   },
   "dependencies": {
     "@a11y-lens/core": "workspace:*",
+    "@a11y-lens/scanner": "workspace:*",
     "@a11y-lens/ui": "workspace:*",
     "axe-core": "4.14.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/chrome": "0.3.9",
