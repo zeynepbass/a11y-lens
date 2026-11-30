@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --sunken: #f0efe8;
+  --ink: #111111;
+  --ink-muted: #45453f;
+  --line: #cfcdc2;
+  --line-strong: #6b6a62;
+  --accent: #1f4fd8;
+  --accent-text: #1a41b5;
+  --on-accent: #ffffff;
+  --focus: #1f4fd8;
+  --critical: #8c1212;
+  --critical-surface: #fdeeec;
+  --serious: #7c3600;
+  --serious-surface: #fdf1e3;
+  --moderate: #564500;
+  --moderate-surface: #faf4d8;
+  --minor: #2c4557;
+  --minor-surface: #eaf1f5;
+  --success: #0d5232;
+  --success-surface: #e6f4ec;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 2px;
+  --rule: 3px;
+  --focus-width: 3px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-display: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #131311;
+  --surface: #1c1c19;
+  --sunken: #262622;
+  --ink: #f5f4ee;
+  --ink-muted: #c9c7bd;
+  --line: #45443e;
+  --line-strong: #9a988d;
+  --accent: #8fb0ff;
+  --accent-text: #a9c3ff;
+  --on-accent: #0b1020;
+  --focus: #a9c3ff;
+  --critical: #ffb3ab;
+  --critical-surface: #3a1715;
+  --serious: #ffc48a;
+  --serious-surface: #38230f;
+  --moderate: #f0d878;
+  --moderate-surface: #312a0e;
+  --minor: #b5d3e6;
+  --minor-surface: #182a35;
+  --success: #9be0b9;
+  --success-surface: #12301f;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-muted: #1f1f1c;
+    --line: #000000;
+    --line-strong: #000000;
+    --accent: #0b2f9e;
+    --accent-text: #0b2f9e;
+    --focus: #000000;
+    --focus-width: 4px;
+  }
+
+  [data-theme='dark'] {
+    --paper: #000000;
+    --ink: #ffffff;
+    --ink-muted: #f0f0ea;
+    --line: #ffffff;
+    --line-strong: #ffffff;
+    --accent: #c4d6ff;
+    --accent-text: #c4d6ff;
+    --focus: #ffffff;
+  }
+}

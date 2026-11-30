@@ -7,7 +7,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/styles/tokens.css",
+    "./styles/*": "./src/styles/*",
     "./fonts/*": "./fonts/*"
   },
   "scripts": {
@@ -16,7 +16,8 @@
     "build": "storybook build --quiet"
   },
   "dependencies": {
-    "radix-ui": "1.8.1"
+    "radix-ui": "1.8.1",
+    "@a11y-lens/core": "workspace:*"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.9",
@@ -28,5 +29,9 @@
     "react-dom": "^19.3.1",
     "storybook": "10.6.9",
     "vite": "8.4.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }
