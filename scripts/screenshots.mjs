@@ -69,6 +69,7 @@ const captureDesktop = async (browser, colorScheme) => {
     await captureTab(page, 'Alt Metinler', 'alt-text');
     await openReport(page, { name: 'Erişilebilir sürüm sayfasını tara' });
     await page.goto(`${origin}/history`);
+    await page.getByRole('checkbox').nth(1).waitFor();
     for (const box of await page.getByRole('checkbox').all()) await box.check();
     await save(page, 'history');
     await page.getByRole('button', { name: 'Seçilenleri karşılaştır' }).click();
