@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Kuytu Kahve</title>
+    <link rel="stylesheet" href="assets/shop.css" />
+  </head>
+  <body>
+    <div class="top">
+      <a class="brand" href="#anasayfa">Kuytu Kahve</a>
+      <a class="item" href="#cekirdek">Çekirdekler</a>
+      <a class="item" href="#demleme">Demleme</a>
+      <a class="item" href="#atolye">Atölye</a>
+      <button class="icon">⌕</button>
+      <button class="icon" tabindex="3">
+        <svg width="20" height="20" viewBox="0 0 20 20">
+          <path d="M3 4h2l2 9h8l2-6H6" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="hero-title">Sabahın ilk yudumu, yavaşça.</div>
+        <p>
+          Küçük partiler hâlinde kavrulan, tek çiftlikten gelen çekirdekler. Siparişiniz kavrulduğu
+          gün yola çıkar.
+        </p>
+        <div class="cta" onclick="location.hash = 'cekirdek'">Çekirdekleri gör</div>
+      </div>
+      <img src="assets/IMG_123.jpg" />
+    </div>
+    <h2 class="section-title">Bu haftanın çekirdekleri</h2>
+    <div class="grid" id="cekirdek">
+      <div class="card">
+        <img src="assets/etiyopya.jpg" alt="IMG_124.jpg" />
+        <div class="body">
+          <h4>Etiyopya Guji</h4>
+          <p class="price">Şeftali, bergamot, bal · 420 ₺</p>
+          <div class="add" onclick="this.textContent = 'Eklendi'">Sepete ekle</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/kolombiya.jpg" alt="image" />
+        <div class="body">
+          <h4>Kolombiya Huila</h4>
+          <p class="price">Karamel, kırmızı elma · 390 ₺</p>
+          <div class="add" onclick="this.textContent = 'Eklendi'">Sepete ekle</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/kenya.jpg" />
+        <div class="body">
+          <h4></h4>
+          <p class="price">Frenk üzümü, greyfurt · 450 ₺</p>
+          <div class="add" onclick="this.textContent = 'Eklendi'">Sepete ekle</div>
+        </div>
+      </div>
+    </div>
+    <div class="news">
+      <span>Yeni hasatlardan haberdar olun</span>
+      <input type="email" placeholder="E-posta adresiniz" />
+      <select>
+        <option>Haftada bir</option>
+        <option>Ayda bir</option>
+      </select>
+      <button tabindex="1">Katıl</button>
+    </div>
+    <div class="bottom">
+      <span>© Kuytu Kahve</span>
+      <a href="#kargo">Kargo</a>
+      <a href="#iade">İade</a>
+      <a href="#instagram"
+        ><svg width="16" height="16" viewBox="0 0 16 16">
+          <rect x="1" y="1" width="14" height="14" rx="4" fill="none" stroke="currentColor" /></svg
+      ></a>
+      <span class="dots"><a href="#1"></a><a href="#2"></a><a href="#3"></a></span>
+    </div>
+  </body>
+</html>

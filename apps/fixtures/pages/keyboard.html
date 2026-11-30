@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Klavye sorunları</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        font:
+          18px/1.6 Verdana,
+          sans-serif;
+        color: #1a1a1a;
+        background: #ffffff;
+      }
+      main {
+        max-width: 760px;
+      }
+      a,
+      button {
+        margin-right: 12px;
+      }
+      .no-focus,
+      .no-focus:focus {
+        outline: none;
+        border: 1px solid #333333;
+        padding: 10px 14px;
+        background: #ffffff;
+        color: #1a1a1a;
+      }
+      .fake {
+        display: inline-block;
+        background: #1f4fd8;
+        color: #ffffff;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      .widget {
+        border: 2px solid #333333;
+        padding: 20px;
+        margin: 24px 0;
+      }
+      .scroll {
+        height: 90px;
+        overflow: auto;
+        border: 1px solid #333333;
+      }
+      label {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Randevu al</h1>
+      <p>
+        <button type="button" tabindex="4">En son açılan</button> <a href="#hakkinda">Hakkında</a>
+      </p>
+      <p><button type="button" class="no-focus">Odağı görünmeyen düğme</button></p>
+      <p>
+        <span class="fake" onclick="this.textContent = 'Seçildi'">Yalnızca fareyle seçilir</span>
+      </p>
+      <div class="scroll">
+        <p>Salı 10.00</p>
+        <p>Salı 11.00</p>
+        <p>Salı 12.00</p>
+        <p>Salı 13.00</p>
+        <p>Salı 14.00</p>
+      </div>
+      <div class="widget">
+        <label for="gun">Gün</label>
+        <input id="gun" type="text" value="Salı" />
+        <label for="saat">Saat</label>
+        <input id="saat" type="text" value="10.00" />
+      </div>
+      <p><button type="button">Onayla</button> <a href="#yardim">Yardım</a></p>
+    </main>
+    <script src="assets/trap.js"></script>
+  </body>
+</html>
