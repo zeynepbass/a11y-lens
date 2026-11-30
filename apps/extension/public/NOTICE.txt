@@ -1,0 +1,8 @@
+a11y-lens, MIT License, Copyright (c) 2026 Zeynep Baş
+Source code: https://github.com/zeynepbass/a11y-lens
+
+This package includes axe-core, Copyright Deque Systems, Inc., under the Mozilla Public License 2.0.
+Source code: https://github.com/dequelabs/axe-core
+License: https://www.mozilla.org/MPL/2.0/
+
+Fonts: Atkinson Hyperlegible (Braille Institute of America) and JetBrains Mono (The JetBrains Mono Project Authors), SIL Open Font License 1.1.

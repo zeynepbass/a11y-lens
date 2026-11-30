@@ -149,12 +149,3 @@ export const collectIssues = (
     ...violations.map(issueFromViolation),
     ...findings.filter((finding) => finding.nodes.length > 0).map(issueFromFinding),
   ]);
-
-export const axeTags = [
-  'wcag2a',
-  'wcag2aa',
-  'wcag21a',
-  'wcag21aa',
-  'wcag22aa',
-  'best-practice',
-] as const;

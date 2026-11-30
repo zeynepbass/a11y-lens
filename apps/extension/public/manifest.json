@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "a11y-lens",
+  "version": "1.0.0",
+  "description": "Audits the active tab against WCAG 2.2 and highlights failing elements.",
+  "minimum_chrome_version": "125",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "action": { "default_title": "a11y-lens" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

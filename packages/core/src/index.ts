@@ -1,5 +1,6 @@
 export * from './affected-groups';
 export * from './alt-text';
+export * from './axe-tags';
 export * from './category';
 export * from './color';
 export * from './color-blindness';
