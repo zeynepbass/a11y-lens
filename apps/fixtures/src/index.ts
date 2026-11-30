@@ -36,12 +36,7 @@ export const fixtures: readonly Fixture[] = [
     'Keyboard',
     'lens-focus-trap lens-focus-invisible lens-mouse-only tabindex scrollable-region-focusable',
   ),
-  define(
-    'forms',
-    'Formlar',
-    'Forms',
-    'label select-name button-name autocomplete-valid form-field-multiple-labels',
-  ),
+  define('forms', 'Formlar', 'Forms', 'label select-name button-name autocomplete-valid'),
   define(
     'landmarks',
     'Bölgeler',
