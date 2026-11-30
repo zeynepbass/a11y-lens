@@ -109,7 +109,7 @@ export const KeyboardMap = ({ screenshot, keyboard }: KeyboardMapProps) => {
       <div
         className="scroll-region max-h-[44rem]"
         role="region"
-        aria-label={translate('title')}
+        aria-label={translate('mapRegion')}
         tabIndex={0}
       >
         <svg

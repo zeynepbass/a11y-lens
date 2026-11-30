@@ -90,7 +90,7 @@ export const ContrastPanel = ({ report }: { report: Report }) => {
   const groups = useMemo(() => groupContrast(report), [report]);
 
   return (
-    <section aria-labelledby="contrast-title" className="grid gap-6">
+    <section aria-labelledby="contrast-title" className="grid grid-cols-1 gap-6">
       <div>
         <h2 id="contrast-title" className="text-[length:var(--text-xl)] font-bold">
           {translate('title')}

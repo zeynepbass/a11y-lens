@@ -49,7 +49,7 @@ export const ImagesPanel = ({ report }: { report: Report }) => {
     .filter((group) => group.images.length > 0);
 
   return (
-    <section aria-labelledby="images-title" className="grid gap-6">
+    <section aria-labelledby="images-title" className="grid grid-cols-1 gap-6">
       <div>
         <h2 id="images-title" className="text-[length:var(--text-xl)] font-bold">
           {translate('title')}
