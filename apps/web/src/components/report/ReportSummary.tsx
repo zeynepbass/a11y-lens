@@ -4,6 +4,7 @@ import { gradeOf, principleNames, principles, type Report } from '@a11y-lens/cor
 import { ScoreRing } from '@a11y-lens/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { ReportActions } from './ReportActions';
 import { ReportFilters } from './ReportFilters';
 import { countBy } from './filter-issues';
 
@@ -44,6 +45,7 @@ export const ReportSummary = ({ report }: { report: Report }) => {
         </dl>
       </section>
       <ReportFilters report={report} />
+      <ReportActions report={report} />
     </div>
   );
 };
