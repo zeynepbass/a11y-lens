@@ -6,7 +6,8 @@
   "author": "Zeynep Baş",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./page": "./src/page/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
@@ -15,6 +16,10 @@
     "@a11y-lens/core": "workspace:*",
     "@sparticuz/chromium": "158.0.0",
     "axe-core": "4.14.1",
-    "playwright-core": "1.65.1"
+    "playwright-core": "1.65.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@a11y-lens/fixtures": "workspace:*"
   }
 }

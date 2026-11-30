@@ -249,6 +249,13 @@ importers:
       playwright-core:
         specifier: 1.65.1
         version: 1.65.1
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@a11y-lens/fixtures':
+        specifier: workspace:*
+        version: link:../../apps/fixtures
 
   packages/ui:
     dependencies:
