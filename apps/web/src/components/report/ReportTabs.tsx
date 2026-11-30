@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { isReportTab, useReportStore, type ReportTab } from '@/client/stores';
 import { IssuesPanel } from './IssuesPanel';
+import { ImagesPanel } from './ImagesPanel';
 import { VisionPanel } from './VisionPanel';
 import { ContrastPanel } from './ContrastPanel';
 import { HeadingsPanel } from './HeadingsPanel';
@@ -20,6 +21,7 @@ const panels: readonly Readonly<{
   { tab: 'headings', render: (report) => <HeadingsPanel report={report} /> },
   { tab: 'contrast', render: (report) => <ContrastPanel report={report} /> },
   { tab: 'vision', render: (report) => <VisionPanel report={report} /> },
+  { tab: 'images', render: (report) => <ImagesPanel report={report} /> },
 ];
 
 export const ReportTabs = ({ report }: { report: Report }) => {
