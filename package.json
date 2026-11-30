@@ -26,6 +26,7 @@
     "scan": "pnpm --silent --filter a11y-lens build && node packages/cli/dist/index.js",
     "self-audit": "node scripts/self-audit.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "docs:rules": "tsx scripts/generate-rule-docs.ts && prettier --write docs/rules --log-level warn",
     "verify": "pnpm check-clean && pnpm check-licenses && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm e2e && pnpm self-audit"
   },
   "lint-staged": {
