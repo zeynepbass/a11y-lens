@@ -38,6 +38,13 @@ export default tseslint.config(
       ...jsxA11y.flatConfigs.strict.languageOptions,
       globals: { ...globals.browser },
     },
+    rules: {
+      ...jsxA11y.flatConfigs.strict.rules,
+      'jsx-a11y/no-noninteractive-tabindex': [
+        'error',
+        { tags: ['main'], roles: ['region', 'tabpanel'] },
+      ],
+    },
   },
   {
     files: ['apps/**/*.{ts,tsx}', 'packages/ui/**/*.{ts,tsx}'],
