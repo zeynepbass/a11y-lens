@@ -6,8 +6,8 @@ export const scanSteps = [
   'opening',
   'rules',
   'structure',
-  'keyboard',
   'screenshots',
+  'keyboard',
   'scoring',
 ] as const;
 

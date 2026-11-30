@@ -133,19 +133,22 @@ export const issueFromFinding = (finding: LensFinding): Issue => {
   };
 };
 
-export const collectIssues = (
-  violations: readonly AxeViolation[],
-  findings: readonly LensFinding[],
-): Issue[] =>
-  [
-    ...violations.map(issueFromViolation),
-    ...findings.filter((finding) => finding.nodes.length > 0).map(issueFromFinding),
-  ].sort(
+export const sortIssues = (issues: readonly Issue[]): Issue[] =>
+  [...issues].sort(
     (left, right) =>
       compareSeverity(left.severity, right.severity) ||
       Number(left.bestPractice) - Number(right.bestPractice) ||
       right.count - left.count,
   );
+
+export const collectIssues = (
+  violations: readonly AxeViolation[],
+  findings: readonly LensFinding[],
+): Issue[] =>
+  sortIssues([
+    ...violations.map(issueFromViolation),
+    ...findings.filter((finding) => finding.nodes.length > 0).map(issueFromFinding),
+  ]);
 
 export const axeTags = [
   'wcag2a',
