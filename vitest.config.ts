@@ -2,16 +2,39 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig({
+const shared = {
   plugins: [react()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./apps/web/src', import.meta.url)) },
   },
+};
+
+const timeouts = { testTimeout: 60_000, hookTimeout: 60_000 };
+
+export default defineConfig({
   test: {
-    include: ['{apps,packages}/*/test/**/*.test.{ts,tsx}'],
-    setupFiles: ['./vitest.setup.ts'],
-    testTimeout: 60_000,
-    hookTimeout: 60_000,
+    projects: [
+      {
+        ...shared,
+        test: {
+          ...timeouts,
+          name: 'node',
+          environment: 'node',
+          include: ['{apps,packages}/*/test/**/*.test.ts'],
+          exclude: ['**/*.dom.test.ts'],
+        },
+      },
+      {
+        ...shared,
+        test: {
+          ...timeouts,
+          name: 'dom',
+          environment: 'happy-dom',
+          include: ['{apps,packages}/*/test/**/*.{dom.test.ts,test.tsx}'],
+          setupFiles: ['./vitest.setup.ts'],
+        },
+      },
+    ],
     coverage: {
       provider: 'v8',
       include: ['{apps,packages}/*/src/**/*.{ts,tsx}'],
