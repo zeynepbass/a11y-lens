@@ -19,12 +19,12 @@
   --font-mono: var(--font-mono);
 }
 
-@layer base {
-  :root {
-    --font-sans: var(--font-atkinson), var(--font-atkinson-ext), system-ui, sans-serif;
-    --font-mono: var(--font-jetbrains), var(--font-jetbrains-ext), ui-monospace, monospace;
-  }
+html:root {
+  --font-sans: var(--font-atkinson), var(--font-atkinson-ext), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), var(--font-jetbrains-ext), ui-monospace, monospace;
+}
 
+@layer base {
   h1,
   h2,
   h3 {
