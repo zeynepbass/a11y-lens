@@ -1,0 +1,327 @@
+{
+  "site": {
+    "name": "a11y-lens",
+    "description": "Web sayfalarını gerçek bir tarayıcıda açıp WCAG 2.2 maddelerine göre denetleyen açık kaynak araç.",
+    "skip": "İçeriğe atla",
+    "nav": "Ana menü",
+    "home": "Denetle",
+    "history": "Geçmiş",
+    "method": "Yöntem",
+    "source": "Kaynak kod",
+    "language": "Dil",
+    "theme": "Tema",
+    "themes": { "system": "Sistem", "light": "Açık", "dark": "Koyu" },
+    "footer": "Açık kaynak, ücretsiz ve üyeliksiz. Taramalar yalnızca sizin tarayıcınızda saklanır.",
+    "credit": "Kural motoru olarak MPL-2.0 lisanslı axe-core kullanılır."
+  },
+  "home": {
+    "title": "Sayfanızı herkes kullanabiliyor mu?",
+    "lead": "Adresi yazın. Sayfayı gerçek bir tarayıcıda açalım, klavyeyle gezelim ve bulduklarımızı WCAG 2.2 maddeleriyle raporlayalım.",
+    "field": "Sayfa adresi",
+    "hint": "Herkese açık bir http ya da https adresi",
+    "submit": "Sayfayı tara",
+    "demo": "Örnek sayfayı tara",
+    "or": "Denemek için hazır bir sayfa",
+    "errors": {
+      "invalid": "Bu bir web adresine benzemiyor. Örnek: https://example.com",
+      "scheme": "Yalnızca http ve https adresleri taranabilir.",
+      "credentials": "Kullanıcı adı ya da parola içeren adresler taranmaz.",
+      "port": "Bu bağlantı noktası taranamaz. 80, 443, 8080 ya da 8443 kullanın.",
+      "private": "Yerel ya da özel ağdaki adresler güvenlik nedeniyle taranamaz. Bunun için komut satırı aracını kullanın."
+    },
+    "severityTitle": "Her seviyenin kendi şekli var",
+    "severityLead": "Ciddiyet yalnızca renkle anlatılmaz. Şekil ve yazı, rengi göremeyenlere de aynı bilgiyi verir.",
+    "checksTitle": "Neler kontrol ediliyor",
+    "checks": {
+      "contrast": {
+        "title": "Kontrast",
+        "text": "Okunmayan metinler bulunur, aynı tonda kalan en yakın AA ve AAA renkleri hesaplanır."
+      },
+      "alt": {
+        "title": "Alternatif metin",
+        "text": "Eksik, boş ya da “IMG_123.jpg” gibi anlamsız alt metinler ayrı ayrı listelenir."
+      },
+      "headings": {
+        "title": "Başlık hiyerarşisi",
+        "text": "h1’den h6’ya bütün başlıklar ağaç olarak çizilir, atlanan seviyeler işaretlenir."
+      },
+      "keyboard": {
+        "title": "Klavye erişimi",
+        "text": "Tab tuşuna gerçekten basılır. Odak sırası, tuzaklar ve görünmeyen odak haritaya dökülür."
+      },
+      "landmarks": {
+        "title": "Landmark bölgeleri",
+        "text": "Ekran okuyucuların atlama noktaları olan bölgeler denetlenir."
+      },
+      "forms": {
+        "title": "Form etiketleri",
+        "text": "Ne yazılacağını söylemeyen alanlar ve adı olmayan düğmeler bulunur."
+      }
+    },
+    "samplesTitle": "Bilerek bozulmuş örnek sayfalar",
+    "samplesLead": "Her biri belirli hataları içerir. İnternete çıkmadan taranır, sonuçlar gerçektir.",
+    "samplesScan": "{name} sayfasını tara",
+    "samplesOpen": "{name} sayfasını aç",
+    "limitsTitle": "Otomatik denetimin sınırı",
+    "limitsText": "Hiçbir araç bir sayfanın erişilebilir olduğunu tek başına kanıtlayamaz. Yüz puan, makinenin görebildiği hataların bittiği anlamına gelir; ekran okuyucuyla ve gerçek kullanıcılarla denemenin yerini tutmaz."
+  },
+  "scan": {
+    "title": "Sayfa denetleniyor",
+    "target": "Denetlenen",
+    "cancel": "Taramayı iptal et",
+    "steps": {
+      "launching": "Tarayıcı başlatılıyor",
+      "opening": "Sayfa açılıyor",
+      "rules": "Kurallar çalışıyor",
+      "structure": "Başlıklar ve görseller inceleniyor",
+      "screenshots": "Ekran görüntüsü alınıyor",
+      "keyboard": "Klavye haritası çıkarılıyor",
+      "scoring": "Skor hesaplanıyor"
+    },
+    "states": { "done": "Tamam", "active": "Sürüyor", "waiting": "Bekliyor" },
+    "retry": "Yeniden dene",
+    "back": "Başka bir adres gir",
+    "errors": {
+      "invalid-url": { "title": "Adres geçersiz", "text": "Adresi kontrol edip yeniden deneyin." },
+      "blocked-url": {
+        "title": "Bu adres engellendi",
+        "text": "Adres ya da yönlendirdiği yer özel bir ağda. Sunucunun iç ağa erişmesini önlemek için bu istekler durdurulur. Yerel sayfaları komut satırı aracıyla tarayabilirsiniz."
+      },
+      "unreachable": {
+        "title": "Siteye ulaşılamadı",
+        "text": "Sunucu yanıt vermedi ya da hata döndürdü. Adresin tarayıcınızda açıldığından emin olun; bazı siteler otomatik ziyaretleri engeller."
+      },
+      "timeout": {
+        "title": "Tarama zaman aşımına uğradı",
+        "text": "Sayfa ayrılan sürede tamamlanamadı. Daha hafif bir sayfa deneyin ya da komut satırı aracını kullanın."
+      },
+      "too-large": {
+        "title": "Sayfa çok büyük",
+        "text": "Sayfa indirme sınırını aştı. Komut satırı aracında böyle bir sınır yoktur."
+      },
+      "not-html": {
+        "title": "Bu bir web sayfası değil",
+        "text": "Adres bir dosyaya ya da veriye gidiyor. Bir HTML sayfasının adresini girin."
+      },
+      "rate-limited": {
+        "title": "Çok sayıda tarama yaptınız",
+        "text": "Yaklaşık {seconds} saniye sonra yeniden deneyebilirsiniz."
+      },
+      "busy": {
+        "title": "Sunucu şu an dolu",
+        "text": "Aynı anda sınırlı sayıda sayfa taranır. Birazdan yeniden deneyin."
+      },
+      "unknown": {
+        "title": "Tarama tamamlanamadı",
+        "text": "Beklenmeyen bir sorun oluştu. Yeniden denemek çoğu zaman yeterlidir."
+      }
+    }
+  },
+  "report": {
+    "title": "Denetim raporu",
+    "loading": "Rapor açılıyor",
+    "missingTitle": "Rapor bulunamadı",
+    "missingText": "Bu rapor bu tarayıcıda kayıtlı değil ya da paylaşım bağlantısı eksik kopyalanmış.",
+    "newScan": "Yeni tarama",
+    "shared": "Bu rapor bir özet bağlantısından açıldı. Ekran görüntüsü, klavye haritası ve alt metin listesi özette yer almaz.",
+    "page": "Sayfa",
+    "scannedAt": "Tarih",
+    "engine": "Motor",
+    "duration": "Süre",
+    "seconds": "{value} sn",
+    "passes": "Geçen kural",
+    "review": "Elle bakılacak",
+    "scoreLabel": "Erişilebilirlik skoru 100 üzerinden {value}. {grade}.",
+    "scoreCaption": "/ 100",
+    "grades": { "excellent": "Çok iyi", "good": "İyi", "fair": "Geliştirilmeli", "poor": "Zayıf" },
+    "howScore": "Skor nasıl hesaplanıyor?",
+    "summary": "Özet",
+    "principles": "İlkelere göre",
+    "principleRow": "{issues, plural, =0 {sorun yok} other {# sorun}}, {score} puan",
+    "filters": "Filtreler",
+    "severity": "Ciddiyet",
+    "bestPractice": "İyi uygulamaları göster",
+    "actions": "Paylaş ve dışa aktar",
+    "share": "Bağlantıyı kopyala",
+    "shareCopied": "Bağlantı kopyalandı",
+    "shareField": "Paylaşım bağlantısı",
+    "json": "JSON indir",
+    "html": "HTML indir",
+    "print": "Yazdır ya da PDF al",
+    "tabs": {
+      "label": "Rapor bölümleri",
+      "issues": "Sorunlar",
+      "keyboard": "Klavye Haritası",
+      "headings": "Başlık Ağacı",
+      "contrast": "Kontrast",
+      "vision": "Renk Körlüğü",
+      "images": "Alt Metinler"
+    },
+    "noScreenshot": "Bu raporda ekran görüntüsü yok."
+  },
+  "issues": {
+    "visible": "{count, plural, =0 {Gösterilecek sorun yok} other {# sorun gösteriliyor}}",
+    "noneTitle": "Otomatik denetim sorun bulamadı",
+    "noneText": "Güzel. Şimdi sayfayı ekran okuyucuyla ve yalnızca klavyeyle de deneyin.",
+    "filtered": "Seçili filtrelere uyan sorun yok.",
+    "elements": "{count} öğe",
+    "affects": "Kimler etkilenir",
+    "bestPractice": "İyi uygulama",
+    "wcag": "WCAG {number} {name}, düzey {level}",
+    "occurrence": "{index}. öğe",
+    "selector": "Seçici",
+    "failing": "Hatalı kod",
+    "fix": "Önerilen düzeltme",
+    "example": "Doğru kullanım örneği",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "snapshot": "{index}. öğenin sayfadaki görünümü",
+    "more": "Kalan {count} öğeyi göster",
+    "fixPlaceholder": "“…” yerine içeriği anlatan metni yazın."
+  },
+  "keyboard": {
+    "title": "Klavye haritası",
+    "lead": "Tab tuşuyla gezildiğinde odağın izlediği yol. Numaralar sırayı, oklar yönü gösterir.",
+    "map": "Odak sırası çizilmiş sayfa ekran görüntüsü. Aynı bilgi aşağıdaki tabloda yer alır.",
+    "empty": "Sayfada klavyeyle ulaşılabilen bir öğe yok.",
+    "unavailable": "Klavye yürüyüşü bu raporda yer almıyor.",
+    "trap": "Odak tuzağı bulundu",
+    "trapText": "Odak {count} öğe arasında dönüyor ve sayfanın devamına geçemiyor.",
+    "complete": "Odak bütün sayfayı dolaşıp sona ulaştı.",
+    "coverage": "{visited} öğeye ulaşıldı, sayfada {expected} odaklanabilir öğe var.",
+    "table": "Odak sırası",
+    "order": "Sıra",
+    "element": "Öğe",
+    "role": "Rol",
+    "notes": "Notlar",
+    "unnamed": "Adı yok",
+    "flags": {
+      "invisible": "Odak görünmüyor",
+      "positive": "Pozitif tabindex",
+      "trap": "Tuzakta",
+      "jump": "Sıra geriye sıçrıyor",
+      "ok": "Sorun yok"
+    },
+    "legend": "Açıklama",
+    "legendOk": "Görünür odak",
+    "legendProblem": "Sorunlu durak (kare ve ünlem)"
+  },
+  "headings": {
+    "title": "Başlık ağacı",
+    "lead": "Ekran okuyucu kullanıcılarının sayfada gezinirken gördüğü içindekiler tablosu.",
+    "empty": "Sayfada başlık yok.",
+    "summary": "{total} başlık, {problems, plural, =0 {sorun yok} other {# sorun}}",
+    "missingH1": "Sayfada birinci düzey başlık yok.",
+    "untitled": "Boş başlık",
+    "level": "Düzey {level}",
+    "problems": {
+      "skipped": "Seviye atlandı, beklenen h{expected}",
+      "empty": "Metin yok",
+      "duplicate-h1": "Birden fazla h1"
+    }
+  },
+  "contrast": {
+    "title": "Kontrast önerileri",
+    "lead": "Her hatalı renk çifti için tonu koruyarak açıklığı değiştiren en yakın renkler.",
+    "empty": "Kontrast hatası bulunmadı.",
+    "current": "Şu anki",
+    "pair": "Metin {foreground}, arka plan {background}",
+    "occurrences": "{count} öğede",
+    "ratio": "{ratio}:1",
+    "required": "gereken {required}:1",
+    "suggestion": "{level} önerisi",
+    "textColor": "Metin rengi",
+    "backgroundColor": "ya da arka plan rengi",
+    "unreachable": "Bu arka planla ulaşılamaz",
+    "preview": "{label}: {foreground} metin, {background} arka plan, oran {ratio}:1",
+    "sample": "Örnek metin Aa",
+    "large": "Büyük metin",
+    "normal": "Normal metin"
+  },
+  "vision": {
+    "title": "Renk körlüğü simülasyonu",
+    "lead": "Sayfanın farklı renk görme durumlarında nasıl göründüğü.",
+    "choose": "Görme durumu",
+    "original": "Özgün görünüm",
+    "originalAlt": "Sayfanın özgün ekran görüntüsü",
+    "simulatedAlt": "Sayfanın {name} ile görünümü"
+  },
+  "images": {
+    "title": "Alt metin denetimi",
+    "lead": "Sayfadaki her görsel ve ekran okuyucunun duyacağı metin.",
+    "empty": "Sayfada görsel yok.",
+    "unavailable": "Görsel listesi bu raporda yer almıyor.",
+    "image": "Görsel",
+    "alt": "Alt metin",
+    "noAlt": "alt niteliği yok",
+    "emptyAlt": "boş",
+    "verdicts": {
+      "missing": "Eksik",
+      "empty": "Boş: süs görseli sayılır",
+      "filename": "Dosya adı",
+      "placeholder": "Anlamsız",
+      "redundant": "Gereksiz sözcük",
+      "too-long": "Çok uzun",
+      "ok": "Uygun"
+    },
+    "groupCount": "{count} görsel",
+    "thumbnail": "{name} görselinin sayfadaki görünümü"
+  },
+  "history": {
+    "title": "Tarama geçmişi",
+    "lead": "Taramalar yalnızca bu tarayıcıda saklanır. Karşılaştırmak için iki tarama seçin.",
+    "empty": "Henüz tarama yok.",
+    "table": "Kayıtlı taramalar",
+    "select": "Seç",
+    "selectLabel": "{title}, {date} taramasını karşılaştırma için seç",
+    "page": "Sayfa",
+    "date": "Tarih",
+    "score": "Skor",
+    "issues": "Sorun",
+    "remove": "Sil",
+    "removeLabel": "{title}, {date} taramasını sil",
+    "compare": "Seçilenleri karşılaştır",
+    "selection": "{count} / 2 tarama seçildi",
+    "untitled": "Başlıksız sayfa"
+  },
+  "compare": {
+    "title": "Karşılaştırma",
+    "missing": "Karşılaştırılacak iki tarama bulunamadı.",
+    "before": "Önce",
+    "after": "Sonra",
+    "delta": "Skor değişimi: {value}",
+    "fixed": "Düzelen sorunlar",
+    "introduced": "Yeni çıkan sorunlar",
+    "improved": "Azalan sorunlar",
+    "worsened": "Artan sorunlar",
+    "unchanged": "Değişmeyen sorunlar",
+    "none": "Yok",
+    "change": "{before} öğeden {after} öğeye",
+    "back": "Geçmişe dön"
+  },
+  "method": {
+    "title": "Skor nasıl hesaplanıyor",
+    "lead": "Skor yüzden başlar ve bulunan her sorun türü için azalır. Formül kaynak kodda açıktır.",
+    "stepsTitle": "Üç adım",
+    "step1": "Her sorun türünün bir ağırlığı vardır. İyi uygulama önerileri yarım ağırlıkla sayılır.",
+    "step2": "Aynı sorun çok öğede tekrarlanıyorsa ceza logaritmik artar: 4 öğe, tek öğenin iki katı; 16 öğe üç katıdır.",
+    "step3": "Cezalar toplanır ve üstel bir eğriyle puana çevrilir. Böylece ilk sorunları düzeltmek puanı en çok yükseltir.",
+    "formula": "Formül",
+    "weights": "Ciddiyet ağırlıkları",
+    "weight": "Ağırlık",
+    "single": "Tek başına skor",
+    "coverageTitle": "Denetlenen WCAG maddeleri",
+    "coverageLead": "Kural kataloğundaki her kuralın bağlı olduğu madde.",
+    "criterion": "Madde",
+    "level": "Düzey",
+    "rules": "Kural sayısı"
+  },
+  "errors": {
+    "notFoundTitle": "Sayfa bulunamadı",
+    "notFoundText": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
+    "home": "Ana sayfaya dön",
+    "boundaryTitle": "Bir şeyler ters gitti",
+    "boundaryText": "Bu bölüm gösterilemedi. Yeniden denemek çoğu zaman yeterlidir.",
+    "retry": "Yeniden dene"
+  }
+}

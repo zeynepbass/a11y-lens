@@ -1,0 +1,330 @@
+{
+  "site": {
+    "name": "a11y-lens",
+    "description": "Open source tool that opens web pages in a real browser and audits them against WCAG 2.2.",
+    "skip": "Skip to content",
+    "nav": "Main menu",
+    "home": "Audit",
+    "history": "History",
+    "method": "Method",
+    "source": "Source code",
+    "language": "Language",
+    "theme": "Theme",
+    "themes": { "system": "System", "light": "Light", "dark": "Dark" },
+    "footer": "Open source, free, no account. Scans are stored only in your own browser.",
+    "credit": "Rules are powered by axe-core, licensed under MPL-2.0."
+  },
+  "home": {
+    "title": "Can everyone use your page?",
+    "lead": "Enter an address. We open the page in a real browser, walk through it with the keyboard and report what we find against WCAG 2.2.",
+    "field": "Page address",
+    "hint": "A public http or https address",
+    "submit": "Scan page",
+    "demo": "Scan the sample page",
+    "or": "A page that is ready to try",
+    "errors": {
+      "invalid": "This does not look like a web address. Example: https://example.com",
+      "scheme": "Only http and https addresses can be scanned.",
+      "credentials": "Addresses that contain a user name or password are not scanned.",
+      "port": "This port cannot be scanned. Use 80, 443, 8080 or 8443.",
+      "private": "Addresses on local or private networks are blocked for security. Use the command line tool for those."
+    },
+    "severityTitle": "Every level has its own shape",
+    "severityLead": "Severity is never conveyed by color alone. Shape and text carry the same information.",
+    "checksTitle": "What is checked",
+    "checks": {
+      "contrast": {
+        "title": "Contrast",
+        "text": "Unreadable text is found, and the closest AA and AAA colors of the same hue are calculated."
+      },
+      "alt": {
+        "title": "Alternative text",
+        "text": "Missing, empty or meaningless alt text such as “IMG_123.jpg” is listed separately."
+      },
+      "headings": {
+        "title": "Heading hierarchy",
+        "text": "Every heading from h1 to h6 is drawn as a tree and skipped levels are marked."
+      },
+      "keyboard": {
+        "title": "Keyboard access",
+        "text": "Tab is really pressed. Focus order, traps and invisible focus are mapped."
+      },
+      "landmarks": {
+        "title": "Landmarks",
+        "text": "The regions that screen reader users jump between are audited."
+      },
+      "forms": {
+        "title": "Form labels",
+        "text": "Fields that do not say what to enter and buttons without a name are found."
+      }
+    },
+    "samplesTitle": "Sample pages broken on purpose",
+    "samplesLead": "Each one contains specific failures. They are scanned without the internet and the results are real.",
+    "samplesScan": "Scan {name}",
+    "samplesOpen": "Open {name}",
+    "limitsTitle": "The limit of automated checks",
+    "limitsText": "No tool can prove on its own that a page is accessible. One hundred points means the failures a machine can see are gone; it does not replace testing with a screen reader and real people."
+  },
+  "scan": {
+    "title": "Auditing the page",
+    "target": "Target",
+    "cancel": "Cancel scan",
+    "steps": {
+      "launching": "Starting the browser",
+      "opening": "Opening the page",
+      "rules": "Running the rules",
+      "structure": "Inspecting headings and images",
+      "screenshots": "Taking a screenshot",
+      "keyboard": "Mapping the keyboard order",
+      "scoring": "Calculating the score"
+    },
+    "states": { "done": "Done", "active": "Running", "waiting": "Waiting" },
+    "retry": "Try again",
+    "back": "Enter another address",
+    "errors": {
+      "invalid-url": {
+        "title": "The address is invalid",
+        "text": "Check the address and try again."
+      },
+      "blocked-url": {
+        "title": "This address is blocked",
+        "text": "The address, or the place it redirects to, is on a private network. Such requests are stopped so that the server cannot reach internal systems. Use the command line tool for local pages."
+      },
+      "unreachable": {
+        "title": "The site could not be reached",
+        "text": "The server did not respond or returned an error. Make sure the address opens in your browser; some sites block automated visits."
+      },
+      "timeout": {
+        "title": "The scan timed out",
+        "text": "The page did not finish in time. Try a lighter page or use the command line tool."
+      },
+      "too-large": {
+        "title": "The page is too large",
+        "text": "The page exceeded the download limit. The command line tool has no such limit."
+      },
+      "not-html": {
+        "title": "This is not a web page",
+        "text": "The address leads to a file or data. Enter the address of an HTML page."
+      },
+      "rate-limited": {
+        "title": "You have run many scans",
+        "text": "You can try again in about {seconds} seconds."
+      },
+      "busy": {
+        "title": "The server is busy",
+        "text": "Only a limited number of pages are scanned at once. Try again shortly."
+      },
+      "unknown": {
+        "title": "The scan could not be completed",
+        "text": "Something unexpected happened. Trying again usually helps."
+      }
+    }
+  },
+  "report": {
+    "title": "Audit report",
+    "loading": "Opening the report",
+    "missingTitle": "Report not found",
+    "missingText": "This report is not stored in this browser, or the shared link was copied incompletely.",
+    "newScan": "New scan",
+    "shared": "This report was opened from a summary link. The screenshot, keyboard map and alt text list are not part of the summary.",
+    "page": "Page",
+    "scannedAt": "Date",
+    "engine": "Engine",
+    "duration": "Duration",
+    "seconds": "{value} s",
+    "passes": "Rules passed",
+    "review": "Needs review",
+    "scoreLabel": "Accessibility score {value} out of 100. {grade}.",
+    "scoreCaption": "/ 100",
+    "grades": { "excellent": "Excellent", "good": "Good", "fair": "Needs work", "poor": "Poor" },
+    "howScore": "How is the score calculated?",
+    "summary": "Summary",
+    "principles": "By principle",
+    "principleRow": "{issues, plural, =0 {no issues} one {# issue} other {# issues}}, {score} points",
+    "filters": "Filters",
+    "severity": "Severity",
+    "bestPractice": "Show best practices",
+    "actions": "Share and export",
+    "share": "Copy link",
+    "shareCopied": "Link copied",
+    "shareField": "Share link",
+    "json": "Download JSON",
+    "html": "Download HTML",
+    "print": "Print or save as PDF",
+    "tabs": {
+      "label": "Report sections",
+      "issues": "Issues",
+      "keyboard": "Keyboard Map",
+      "headings": "Heading Tree",
+      "contrast": "Contrast",
+      "vision": "Color Blindness",
+      "images": "Alt Text"
+    },
+    "noScreenshot": "This report has no screenshot."
+  },
+  "issues": {
+    "visible": "{count, plural, =0 {No issues to show} one {Showing # issue} other {Showing # issues}}",
+    "noneTitle": "Automated checks found no issues",
+    "noneText": "Nice. Now try the page with a screen reader and with the keyboard alone.",
+    "filtered": "No issues match the selected filters.",
+    "elements": "{count, plural, one {# element} other {# elements}}",
+    "affects": "Who is affected",
+    "bestPractice": "Best practice",
+    "wcag": "WCAG {number} {name}, level {level}",
+    "occurrence": "Element {index}",
+    "selector": "Selector",
+    "failing": "Failing markup",
+    "fix": "Suggested fix",
+    "example": "Example of correct markup",
+    "copy": "Copy",
+    "copied": "Copied",
+    "snapshot": "Appearance of element {index} on the page",
+    "more": "Show the remaining {count} elements",
+    "fixPlaceholder": "Replace “…” with text that describes the content."
+  },
+  "keyboard": {
+    "title": "Keyboard map",
+    "lead": "The path focus takes when moving with Tab. Numbers show the order, arrows the direction.",
+    "map": "Screenshot of the page with the focus order drawn on it. The table below contains the same information.",
+    "empty": "Nothing on this page can be reached with the keyboard.",
+    "unavailable": "The keyboard walk is not part of this report.",
+    "trap": "Focus trap found",
+    "trapText": "Focus cycles between {count, plural, one {# element} other {# elements}} and cannot move on.",
+    "complete": "Focus travelled through the whole page and reached the end.",
+    "coverage": "{visited} elements reached, the page has {expected} focusable elements.",
+    "table": "Focus order",
+    "order": "Order",
+    "element": "Element",
+    "role": "Role",
+    "notes": "Notes",
+    "unnamed": "No name",
+    "flags": {
+      "invisible": "Focus is not visible",
+      "positive": "Positive tabindex",
+      "trap": "Trapped",
+      "jump": "Order jumps back",
+      "ok": "No problem"
+    },
+    "legend": "Legend",
+    "legendOk": "Visible focus",
+    "legendProblem": "Problem stop (square with exclamation mark)"
+  },
+  "headings": {
+    "title": "Heading tree",
+    "lead": "The table of contents that screen reader users navigate by.",
+    "empty": "There are no headings on this page.",
+    "summary": "{total, plural, one {# heading} other {# headings}}, {problems, plural, =0 {no problems} one {# problem} other {# problems}}",
+    "missingH1": "The page has no level-one heading.",
+    "untitled": "Empty heading",
+    "level": "Level {level}",
+    "problems": {
+      "skipped": "Level skipped, expected h{expected}",
+      "empty": "No text",
+      "duplicate-h1": "More than one h1"
+    }
+  },
+  "contrast": {
+    "title": "Contrast suggestions",
+    "lead": "For every failing color pair, the closest colors that keep the hue and only change lightness.",
+    "empty": "No contrast failures were found.",
+    "current": "Current",
+    "pair": "Text {foreground}, background {background}",
+    "occurrences": "{count, plural, one {on # element} other {on # elements}}",
+    "ratio": "{ratio}:1",
+    "required": "required {required}:1",
+    "suggestion": "{level} suggestion",
+    "textColor": "Text color",
+    "backgroundColor": "or background color",
+    "unreachable": "Not reachable with this background",
+    "preview": "{label}: {foreground} text on {background}, ratio {ratio}:1",
+    "sample": "Sample text Aa",
+    "large": "Large text",
+    "normal": "Normal text"
+  },
+  "vision": {
+    "title": "Color blindness simulation",
+    "lead": "How the page looks with different forms of color vision.",
+    "choose": "Vision type",
+    "original": "Original",
+    "originalAlt": "Original screenshot of the page",
+    "simulatedAlt": "The page as seen with {name}"
+  },
+  "images": {
+    "title": "Alt text audit",
+    "lead": "Every image on the page and the text a screen reader will speak.",
+    "empty": "There are no images on this page.",
+    "unavailable": "The image list is not part of this report.",
+    "image": "Image",
+    "alt": "Alt text",
+    "noAlt": "no alt attribute",
+    "emptyAlt": "empty",
+    "verdicts": {
+      "missing": "Missing",
+      "empty": "Empty: treated as decorative",
+      "filename": "File name",
+      "placeholder": "Meaningless",
+      "redundant": "Redundant phrase",
+      "too-long": "Too long",
+      "ok": "Fine"
+    },
+    "groupCount": "{count, plural, one {# image} other {# images}}",
+    "thumbnail": "Appearance of {name} on the page"
+  },
+  "history": {
+    "title": "Scan history",
+    "lead": "Scans are stored only in this browser. Select two scans to compare them.",
+    "empty": "No scans yet.",
+    "table": "Stored scans",
+    "select": "Select",
+    "selectLabel": "Select the scan of {title} from {date} for comparison",
+    "page": "Page",
+    "date": "Date",
+    "score": "Score",
+    "issues": "Issues",
+    "remove": "Delete",
+    "removeLabel": "Delete the scan of {title} from {date}",
+    "compare": "Compare selected",
+    "selection": "{count} / 2 scans selected",
+    "untitled": "Untitled page"
+  },
+  "compare": {
+    "title": "Comparison",
+    "missing": "Two scans to compare could not be found.",
+    "before": "Before",
+    "after": "After",
+    "delta": "Score change: {value}",
+    "fixed": "Fixed issues",
+    "introduced": "New issues",
+    "improved": "Reduced issues",
+    "worsened": "Increased issues",
+    "unchanged": "Unchanged issues",
+    "none": "None",
+    "change": "from {before} to {after} elements",
+    "back": "Back to history"
+  },
+  "method": {
+    "title": "How the score is calculated",
+    "lead": "The score starts at one hundred and drops for every type of issue. The formula is open in the source code.",
+    "stepsTitle": "Three steps",
+    "step1": "Every issue type has a weight. Best practice suggestions count half.",
+    "step2": "When the same issue repeats, the penalty grows logarithmically: 4 elements cost twice as much as one, 16 cost three times as much.",
+    "step3": "Penalties are added up and turned into points with an exponential curve, so fixing the first issues raises the score the most.",
+    "formula": "Formula",
+    "weights": "Severity weights",
+    "weight": "Weight",
+    "single": "Score with only this issue",
+    "coverageTitle": "Audited WCAG criteria",
+    "coverageLead": "The criterion that each rule in the catalog maps to.",
+    "criterion": "Criterion",
+    "level": "Level",
+    "rules": "Rules"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you are looking for may have moved or never existed.",
+    "home": "Back to the home page",
+    "boundaryTitle": "Something went wrong",
+    "boundaryText": "This section could not be shown. Trying again usually helps.",
+    "retry": "Try again"
+  }
+}
