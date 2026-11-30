@@ -1,0 +1,18 @@
+{
+  "name": "@a11y-lens/core",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "lz-string": "1.5.0",
+    "zod": "4.6.7"
+  }
+}

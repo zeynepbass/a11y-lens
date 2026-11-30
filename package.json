@@ -1,0 +1,70 @@
+{
+  "name": "a11y-lens-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "type": "module",
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "prepare": "husky && node apps/fixtures/scripts/bundle.mjs",
+    "dev": "pnpm --filter @a11y-lens/web dev",
+    "fixtures": "pnpm --filter @a11y-lens/fixtures dev",
+    "storybook": "pnpm --filter @a11y-lens/ui storybook",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "check-clean": "node scripts/check-clean.mjs",
+    "check-licenses": "node scripts/check-licenses.mjs",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "scan": "pnpm --silent --filter a11y-lens build && node packages/cli/dist/index.js",
+    "self-audit": "node scripts/self-audit.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "verify": "pnpm check-clean && pnpm check-licenses && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm e2e && pnpm self-audit"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md,yml,yaml,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.65.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "fake-indexeddb": "6.2.8",
+    "globals": "17.14.0",
+    "happy-dom": "21.0.4",
+    "husky": "9.1.7",
+    "license-checker-rseidelsohn": "5.0.1",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

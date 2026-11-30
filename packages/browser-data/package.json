@@ -1,0 +1,8 @@
+{
+  "name": "@a11y-lens/browser-data",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "main": "./dist/unpacker/agents.js"
+}

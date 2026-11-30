@@ -1,0 +1,28 @@
+{
+  "name": "a11y-lens",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zeynep Baş",
+  "type": "module",
+  "description": "Web accessibility auditor for the command line",
+  "bin": {
+    "a11y-lens": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@a11y-lens/core": "workspace:*",
+    "@a11y-lens/scanner": "workspace:*",
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.1"
+  }
+}
