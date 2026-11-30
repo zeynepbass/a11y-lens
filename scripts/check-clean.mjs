@@ -64,10 +64,10 @@ const inspectScript = (path, text) => {
     }
     if (node.kind === ts.SyntaxKind.JsxText) return;
     for (const position of scanComments(text, node.getFullStart(), node.getStart(source))) {
-      problems.push(`${path}:${lineOf(text, position)} comment`);
+      problems.push(`${path}:${lineOf(text, position)} yorum`);
     }
     if (ts.isIdentifier(node) && node.text === 'console') {
-      problems.push(`${path}:${lineOf(text, node.getStart(source))} console`);
+      problems.push(`${path}:${lineOf(text, node.getStart(source))} konsol`);
     }
     if (node.kind === ts.SyntaxKind.DebuggerKeyword) {
       problems.push(`${path}:${lineOf(text, node.getStart(source))} debugger`);
@@ -82,7 +82,7 @@ const inspectText = (path, text, patterns) =>
   text
     .split('\n')
     .flatMap((line, index) =>
-      patterns.some((pattern) => pattern.test(line)) ? [`${path}:${index + 1} comment`] : [],
+      patterns.some((pattern) => pattern.test(line)) ? [`${path}:${index + 1} yorum`] : [],
     );
 
 const inspectMarkers = (path, text) =>
@@ -91,7 +91,7 @@ const inspectMarkers = (path, text) =>
     : text
         .split('\n')
         .flatMap((line, index) =>
-          markerPattern.test(line) ? [`${path}:${index + 1} marker`] : [],
+          markerPattern.test(line) ? [`${path}:${index + 1} işaret`] : [],
         );
 
 const inspect = (path) => {
@@ -110,8 +110,8 @@ const files = listFiles();
 const problems = files.flatMap(inspect);
 
 if (problems.length > 0) {
-  process.stderr.write(`${problems.join('\n')}\n${problems.length} problem(s) found\n`);
+  process.stderr.write(`${problems.join('\n')}\n${problems.length} sorun bulundu\n`);
   process.exit(1);
 }
 
-process.stdout.write(`check-clean: ${files.length} files clean\n`);
+process.stdout.write(`check-clean: ${files.length} dosya temiz\n`);

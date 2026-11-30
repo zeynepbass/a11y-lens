@@ -54,23 +54,23 @@ export const parseCommand = (argv: readonly string[]): ParsedCommand => {
   try {
     parsed = readArguments(argv);
   } catch (error) {
-    return invalid(error instanceof Error ? error.message : 'Invalid arguments');
+    return invalid(error instanceof Error ? error.message : 'Geçersiz seçenek');
   }
   const { values, positionals } = parsed;
   if (values.help) return { kind: 'help' };
   if (values.version) return { kind: 'version' };
 
   const [target] = positionals;
-  if (!target || positionals.length > 1) return invalid('Exactly one URL is required');
+  if (!target || positionals.length > 1) return invalid('Tek bir adres verilmelidir');
   const threshold = parseNumber(values.threshold, 0, 100);
-  if (threshold === undefined) return invalid('--threshold must be between 0 and 100');
+  if (threshold === undefined) return invalid('--threshold 0 ile 100 arasında olmalıdır');
   const timeout = parseNumber(values.timeout, 1, 600);
-  if (timeout === undefined) return invalid('--timeout must be between 1 and 600 seconds');
+  if (timeout === undefined) return invalid('--timeout 1 ile 600 saniye arasında olmalıdır');
   if (!isFormat(values.format))
-    return invalid(`--format must be one of ${outputFormats.join(', ')}`);
-  if (!isLocale(values.locale)) return invalid('--locale must be tr or en');
+    return invalid(`--format şunlardan biri olmalıdır: ${outputFormats.join(', ')}`);
+  if (!isLocale(values.locale)) return invalid('--locale tr ya da en olmalıdır');
   const url = normalizeTarget(target);
-  if (!URL.canParse(url)) return invalid(`Not a valid URL: ${target}`);
+  if (!URL.canParse(url)) return invalid(`Geçerli bir adres değil: ${target}`);
 
   return {
     kind: 'scan',
@@ -86,14 +86,14 @@ export const parseCommand = (argv: readonly string[]): ParsedCommand => {
   };
 };
 
-export const usage = `a11y-lens <url> [options]
+export const usage = `a11y-lens <adres> [seçenekler]
 
-  --threshold <0-100>     exit with code 1 when the score is lower
-  --format <text|json|html>
-  --output, -o <file>     write the report to a file
-  --locale <tr|en>        language of the report
-  --timeout <seconds>     time limit, 60 by default
-  --dark                  scan with the dark color scheme
-  --help, -h
-  --version, -v
+  --threshold <0-100>        skor daha düşükse 1 koduyla çıkar
+  --format <text|json|html>  çıktı biçimi
+  --output, -o <dosya>       raporu dosyaya yazar
+  --locale <tr|en>           rapor dili, varsayılan tr
+  --timeout <saniye>         süre sınırı, varsayılan 60
+  --dark                     koyu renk düzeniyle tarar
+  --help, -h                 bu yardımı gösterir
+  --version, -v              sürümü gösterir
 `;

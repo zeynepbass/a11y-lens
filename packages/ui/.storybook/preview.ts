@@ -8,7 +8,14 @@ const preview: Preview = {
   parameters: { a11y: { test: 'error' }, layout: 'padded' },
   globalTypes: {
     theme: {
-      toolbar: { title: 'Theme', items: ['light', 'dark'], dynamicTitle: true },
+      toolbar: {
+        title: 'Tema',
+        items: [
+          { value: 'light', title: 'Açık' },
+          { value: 'dark', title: 'Koyu' },
+        ],
+        dynamicTitle: true,
+      },
     },
   },
   initialGlobals: { theme: 'light' },

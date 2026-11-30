@@ -20,4 +20,4 @@ const entries = Object.fromEntries(
 );
 
 writeFileSync(join(root, 'a11y-lens-extension.zip'), zipSync(entries, { level: 9 }));
-process.stdout.write(`${Object.keys(entries).length} files zipped\n`);
+process.stdout.write(`${Object.keys(entries).length} dosya paketlendi\n`);

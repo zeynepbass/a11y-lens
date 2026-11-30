@@ -17,10 +17,12 @@ const describeFailure = (error: unknown): string => {
   const failure = toScanError(error);
   const cause = failure.cause instanceof Error ? failure.cause.message : '';
   if (cause.includes("Executable doesn't exist")) {
-    return 'Chromium is not installed. Run: npx playwright-core install chromium';
+    return 'Chromium kurulu değil. Şu komutu çalıştırın: npx playwright-core install chromium';
   }
   const detail = cause.split('\n')[0];
-  return detail ? `Scan failed (${failure.code}): ${detail}` : `Scan failed (${failure.code})`;
+  return detail
+    ? `Tarama başarısız (${failure.code}): ${detail}`
+    : `Tarama başarısız (${failure.code})`;
 };
 
 export const runCli = async (
@@ -59,7 +61,7 @@ export const runCli = async (
       writeOut(`${report.score.value}/100 ${options.output}\n`);
     }
     if (report.score.value >= options.threshold) return exitCodes.success;
-    writeError(`Score ${report.score.value} is below the threshold ${options.threshold}\n`);
+    writeError(`Skor ${report.score.value}, eşik olan ${options.threshold} değerinin altında\n`);
     return exitCodes.belowThreshold;
   } catch (error) {
     writeError(`${describeFailure(error)}\n`);

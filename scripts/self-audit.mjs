@@ -24,7 +24,7 @@ const waitUntilReady = async () => {
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
   }
-  throw new Error('The web application did not start');
+  throw new Error('Web uygulaması başlatılamadı');
 };
 
 const audit = (path, extra) =>
@@ -62,11 +62,11 @@ try {
     results.push(await audit(path, []), await audit(path, ['--dark']));
   }
   const lowest = Math.min(...results.map((result) => result.score));
-  process.stdout.write(`Lowest score: ${lowest}\n`);
+  process.stdout.write(`En düşük skor: ${lowest}\n`);
 
   const badge = {
     schemaVersion: 1,
-    label: 'self-audit',
+    label: 'öz denetim',
     message: `${lowest}/100`,
     color: lowest >= threshold ? '1f4fd8' : '8c1212',
   };
@@ -74,7 +74,7 @@ try {
     mkdirSync(join('docs', 'badges'), { recursive: true });
     writeFileSync(badgePath, `${JSON.stringify(badge, null, 2)}\n`);
   } else if (JSON.parse(readFileSync(badgePath, 'utf8')).message !== badge.message) {
-    process.stderr.write('The self-audit badge is outdated\n');
+    process.stderr.write('Öz denetim rozeti güncel değil\n');
     process.exitCode = 1;
   }
   if (lowest < threshold) process.exitCode = 1;

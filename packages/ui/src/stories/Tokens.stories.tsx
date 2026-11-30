@@ -33,12 +33,12 @@ const ratioOnPaper = (value: string): string => {
 
 const ColorTable = () => (
   <table>
-    <caption>Color tokens</caption>
+    <caption>Renk token’ları</caption>
     <thead>
       <tr>
         <th scope="col">Token</th>
-        <th scope="col">Value</th>
-        <th scope="col">Contrast on paper</th>
+        <th scope="col">Değer</th>
+        <th scope="col">Zemindeki kontrast</th>
       </tr>
     </thead>
     <tbody>
@@ -82,10 +82,10 @@ const TypeScale = () => (
   </div>
 );
 
-const meta: Meta = { title: 'Foundations/Tokens' };
+const meta: Meta = { title: 'Temeller/Token’lar' };
 
 export default meta;
 
-export const Colors: StoryObj = { render: () => <ColorTable /> };
-export const Spacing: StoryObj = { render: () => <SpaceScale /> };
-export const Typography: StoryObj = { render: () => <TypeScale /> };
+export const Colors: StoryObj = { name: 'Renkler', render: () => <ColorTable /> };
+export const Spacing: StoryObj = { name: 'Boşluklar', render: () => <SpaceScale /> };
+export const Typography: StoryObj = { name: 'Tipografi', render: () => <TypeScale /> };

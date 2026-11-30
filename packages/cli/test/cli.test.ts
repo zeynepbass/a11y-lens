@@ -74,7 +74,7 @@ describe('runCli', () => {
   it('explains invalid usage', async () => {
     const environment = passing();
     expect(await runCli([], environment)).toBe(2);
-    expect(environment.writeError.mock.calls[0]?.[0]).toContain('URL is required');
+    expect(environment.writeError.mock.calls[0]?.[0]).toContain('Tek bir adres');
   });
 
   it('passes when the score reaches the threshold', async () => {
@@ -90,7 +90,7 @@ describe('runCli', () => {
   it('fails below the threshold', async () => {
     const environment = passing();
     expect(await runCli(['example.com', '--threshold', '86'], environment)).toBe(1);
-    expect(environment.writeError.mock.calls[0]?.[0]).toContain('below the threshold 86');
+    expect(environment.writeError.mock.calls[0]?.[0]).toContain('eşik olan 86');
   });
 
   it('writes files', async () => {
@@ -105,7 +105,7 @@ describe('runCli', () => {
   it('reports scan failures', async () => {
     const environment = createEnvironment(() => Promise.reject(new ScanError('timeout')));
     expect(await runCli(['example.com'], environment)).toBe(2);
-    expect(environment.writeError).toHaveBeenCalledWith('Scan failed (timeout)\n');
+    expect(environment.writeError).toHaveBeenCalledWith('Tarama başarısız (timeout)\n');
   });
 
   it('keeps the underlying reason', async () => {
@@ -114,7 +114,7 @@ describe('runCli', () => {
     );
     await runCli(['example.com'], environment);
     expect(environment.writeError).toHaveBeenCalledWith(
-      'Scan failed (unreachable): net::ERR_NAME_NOT_RESOLVED\n',
+      'Tarama başarısız (unreachable): net::ERR_NAME_NOT_RESOLVED\n',
     );
   });
 

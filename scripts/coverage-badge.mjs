@@ -8,12 +8,15 @@ const tolerance = 2;
 
 if (process.argv.includes('--write')) {
   mkdirSync(join('docs', 'badges'), { recursive: true });
-  const badge = { schemaVersion: 1, label: 'coverage', message: `${percentage}%`, color: '0d5232' };
+  const badge = { schemaVersion: 1, label: 'kapsam', message: `%${percentage}`, color: '0d5232' };
   writeFileSync(path, `${JSON.stringify(badge, null, 2)}\n`);
 } else {
-  const published = Number.parseInt(JSON.parse(readFileSync(path, 'utf8')).message, 10);
+  const published = Number.parseInt(
+    JSON.parse(readFileSync(path, 'utf8')).message.replace('%', ''),
+    10,
+  );
   if (percentage < published - tolerance) {
-    process.stderr.write(`Coverage ${percentage}% is below the published ${published}%\n`);
+    process.stderr.write(`Kapsam %${percentage}, yayımlanan %${published} değerinin altında\n`);
     process.exit(1);
   }
 }

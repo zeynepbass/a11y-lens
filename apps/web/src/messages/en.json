@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "a11y-lens",
-    "description": "Open source tool that opens web pages in a real browser and audits them against WCAG 2.2.",
+    "description": "Tool that opens web pages in a real browser and audits them against WCAG 2.2.",
     "skip": "Skip to content",
     "nav": "Main menu",
     "home": "Audit",
@@ -15,7 +15,7 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "footer": "Open source, free, no account. Scans are stored only in your own browser.",
+    "footer": "Free, no account. Scans are stored only in your own browser.",
     "credit": "Rules are powered by axe-core, licensed under MPL-2.0."
   },
   "home": {
@@ -319,7 +319,7 @@
   },
   "method": {
     "title": "How the score is calculated",
-    "lead": "The score starts at one hundred and drops for every type of issue. The formula is open in the source code.",
+    "lead": "The score starts at one hundred and drops for every type of issue. The formula is below.",
     "stepsTitle": "Three steps",
     "step1": "Every issue type has a weight. Best practice suggestions count half.",
     "step2": "When the same issue repeats, the penalty grows logarithmically: 4 elements cost twice as much as one, 16 cost three times as much.",

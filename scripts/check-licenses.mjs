@@ -34,7 +34,7 @@ const inspect = async (start, production) => {
     .filter(([id]) => production || !(nameOf(id) in policy.developmentOnlyExceptions))
     .map(
       ([id, details]) =>
-        `${start} ${production ? 'production' : 'development'} ${id} ${details.licenses}`,
+        `${start} ${production ? 'üretim' : 'geliştirme'} ${id} ${details.licenses}`,
     );
 };
 
@@ -48,4 +48,4 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-process.stdout.write(`check-licenses: ${workspaces.length} workspaces comply\n`);
+process.stdout.write(`check-licenses: ${workspaces.length} çalışma alanı uyumlu\n`);
