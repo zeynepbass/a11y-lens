@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
-import { LanguageLinks } from './LanguageLinks';
+import Link from 'next/link';
 import { NavLinks } from './NavLinks';
 import { ThemeSelect } from './ThemeSelect';
 
@@ -21,10 +20,7 @@ export const SiteHeader = async () => {
             ]}
           />
         </nav>
-        <div className="flex flex-wrap items-center gap-4">
-          <LanguageLinks label={translate('language')} />
-          <ThemeSelect />
-        </div>
+        <ThemeSelect />
       </div>
       <div className="page">
         <div className="rule-top" />

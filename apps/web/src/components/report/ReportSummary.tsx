@@ -2,15 +2,14 @@
 
 import { gradeOf, principleNames, principles, type Report } from '@a11y-lens/core';
 import { ScoreRing } from '@a11y-lens/ui';
-import { useLocale, useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { ReportActions } from './ReportActions';
 import { ReportFilters } from './ReportFilters';
 import { countBy } from './filter-issues';
 
 export const ReportSummary = ({ report }: { report: Report }) => {
   const translate = useTranslations('report');
-  const locale = useLocale();
   const grade = translate(`grades.${gradeOf(report.score.value)}`);
 
   return (
@@ -33,7 +32,7 @@ export const ReportSummary = ({ report }: { report: Report }) => {
         <dl className="mt-2 grid gap-2">
           {principles.map((principle) => (
             <div key={principle}>
-              <dt className="font-bold">{principleNames[principle][locale]}</dt>
+              <dt className="font-bold">{principleNames[principle]}</dt>
               <dd>
                 {translate('principleRow', {
                   issues: countBy(report.issues, (issue) => issue.principle, principle),

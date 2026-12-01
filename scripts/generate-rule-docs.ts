@@ -15,21 +15,21 @@ const describeCriteria = (rule: RuleDefinition): string =>
     .map((number) => {
       const criterion = findCriterion(number);
       return criterion
-        ? `[${number} ${criterion.name.tr} (${criterion.level})](${criterion.url})`
+        ? `[${number} ${criterion.name} (${criterion.level})](${criterion.url})`
         : number;
     })
     .join(', ');
 
 const describeRule = (rule: RuleDefinition): string =>
   [
-    `## ${rule.title.tr}`,
+    `## ${rule.title}`,
     '',
     `- **Kural:** \`${rule.id}\``,
     `- **WCAG:** ${describeCriteria(rule)}`,
     `- **Tür:** ${rule.bestPractice ? 'İyi uygulama' : 'WCAG ihlali'}`,
-    `- **Etkilenenler:** ${rule.groups.map((group) => affectedGroupNames[group].tr).join(', ')}`,
+    `- **Etkilenenler:** ${rule.groups.map((group) => affectedGroupNames[group]).join(', ')}`,
     '',
-    rule.explanation.tr,
+    rule.explanation,
     '',
     '```html',
     rule.example,
@@ -41,13 +41,13 @@ mkdirSync(directory, { recursive: true });
 
 for (const category of categories) {
   const rules = ruleCatalog.filter((rule) => rule.category === category);
-  const text = [`# ${categoryNames[category].tr}`, '', ...rules.map(describeRule)].join('\n');
+  const text = [`# ${categoryNames[category]}`, '', ...rules.map(describeRule)].join('\n');
   writeFileSync(`${directory}/${category}.md`, text);
 }
 
 const index = categories.map((category) => {
   const count = ruleCatalog.filter((rule) => rule.category === category).length;
-  return `- [${categoryNames[category].tr}](${category}.md): ${count} kural`;
+  return `- [${categoryNames[category]}](${category}.md): ${count} kural`;
 });
 
 writeFileSync(

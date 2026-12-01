@@ -15,8 +15,9 @@ export type ReportSummary = Readonly<{
 }>;
 
 const openDatabase = (): Promise<IDBPDatabase> =>
-  openDB(databaseName, 1, {
+  openDB(databaseName, 2, {
     upgrade: (database) => {
+      if (database.objectStoreNames.contains(storeName)) database.deleteObjectStore(storeName);
       database
         .createObjectStore(storeName, { keyPath: 'id' })
         .createIndex('scannedAt', 'scannedAt');

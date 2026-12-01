@@ -27,8 +27,6 @@ describe('parseCommand', () => {
         'html',
         '-o',
         'r.html',
-        '--locale',
-        'en',
         '--dark',
         '--timeout',
         '30',
@@ -40,7 +38,6 @@ describe('parseCommand', () => {
         threshold: 90,
         format: 'html',
         output: 'r.html',
-        locale: 'en',
         timeoutMs: 30_000,
         colorScheme: 'dark',
       },
@@ -55,7 +52,7 @@ describe('parseCommand', () => {
     [['a.com', '--threshold', ' ']],
     [['a.com', '--timeout', '0']],
     [['a.com', '--format', 'pdf']],
-    [['a.com', '--locale', 'de']],
+    [['a.com', '--locale', 'tr']],
     [['http://exa mple']],
     [['a.com', '--unknown']],
   ])('rejects %j', (argv) => {
@@ -98,7 +95,7 @@ describe('runCli', () => {
     expect(await runCli(['example.com', '--format', 'json', '-o', 'r.json'], environment)).toBe(0);
     expect(environment.writeFile.mock.calls[0]?.[0]).toBe('r.json');
     expect(JSON.parse(environment.writeFile.mock.calls[0]?.[1] ?? '')).toMatchObject({
-      version: 1,
+      version: 2,
     });
   });
 
@@ -132,13 +129,13 @@ describe('formatting', () => {
     const report = buildReport({
       issues: [buildIssue({ count: 9, criteria: ['1.1.1', '9.9.9'] })],
     });
-    expect(formatText(report, 'tr')).toContain('[Kritik] Görselin alternatif metni yok (9)');
-    expect(formatText(report, 'tr')).toContain('+8 öğe daha');
-    expect(formatText(buildReport({ issues: [] }), 'en')).toContain('found no issues');
+    expect(formatText(report)).toContain('[Kritik] Görselin alternatif metni yok (9)');
+    expect(formatText(report)).toContain('+8 öğe daha');
+    expect(formatText(buildReport({ issues: [] }))).toContain('sorun bulamadı');
   });
 
   it('renders html', () => {
-    expect(formatReport(buildReport(), 'html', 'en')).toContain('<!doctype html>');
-    expect(formatReport(buildReport(), 'text', 'en')).toContain('Score');
+    expect(formatReport(buildReport(), 'html')).toContain('<!doctype html>');
+    expect(formatReport(buildReport(), 'text')).toContain('Skor');
   });
 });

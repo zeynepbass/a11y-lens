@@ -3,7 +3,7 @@
 import type { ScanRequest } from '@a11y-lens/core';
 import { useState, type ReactNode } from 'react';
 import { ScanFailure } from '@/client/scan-stream';
-import { useRouter } from '@/i18n/navigation';
+import { useRouter } from 'next/navigation';
 import { ScanContext } from './scan-context';
 import { ScanErrorPanel } from './ScanErrorPanel';
 import { ScanForm } from './ScanForm';

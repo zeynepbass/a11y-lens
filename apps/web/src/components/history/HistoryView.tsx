@@ -5,7 +5,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { listReports, removeReport, type ReportSummary } from '@/client/report-storage';
-import { Link, useRouter } from '@/i18n/navigation';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const queryKey = ['reports'] as const;
 const selectionLimit = 2;

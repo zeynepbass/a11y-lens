@@ -2,14 +2,13 @@
 
 import { renderHtmlReport, toShareHash, type Report } from '@a11y-lens/core';
 import { Button } from '@a11y-lens/ui';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { downloadText, reportFilename } from '@/client/download';
 import { useReportStore } from '@/client/stores';
 
 export const ReportActions = ({ report }: { report: Report }) => {
   const translate = useTranslations('report');
-  const locale = useLocale();
   const fieldId = useId();
   const setTab = useReportStore((state) => state.setTab);
   const [link, setLink] = useState('');
@@ -34,7 +33,7 @@ export const ReportActions = ({ report }: { report: Report }) => {
     );
 
   const exportHtml = (): void =>
-    downloadText(reportFilename(report.url, 'html'), 'text/html', renderHtmlReport(report, locale));
+    downloadText(reportFilename(report.url, 'html'), 'text/html', renderHtmlReport(report));
 
   const print = (): void => {
     setTab('issues');

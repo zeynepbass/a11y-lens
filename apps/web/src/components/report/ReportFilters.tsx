@@ -8,13 +8,12 @@ import {
   type Report,
 } from '@a11y-lens/core';
 import { SeverityIcon, ToggleChip } from '@a11y-lens/ui';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useReportStore } from '@/client/stores';
 import { countBy } from './filter-issues';
 
 export const ReportFilters = ({ report }: { report: Report }) => {
   const translate = useTranslations('report');
-  const locale = useLocale();
   const filters = useReportStore();
 
   return (
@@ -30,8 +29,7 @@ export const ReportFilters = ({ report }: { report: Report }) => {
             onPressedChange={() => filters.toggleSeverity(severity)}
           >
             <SeverityIcon severity={severity} />
-            {severityNames[severity][locale]}{' '}
-            {countBy(report.issues, (issue) => issue.severity, severity)}
+            {severityNames[severity]} {countBy(report.issues, (issue) => issue.severity, severity)}
           </ToggleChip>
         ))}
       </div>
@@ -42,7 +40,7 @@ export const ReportFilters = ({ report }: { report: Report }) => {
             pressed={filters.principles.has(principle)}
             onPressedChange={() => filters.togglePrinciple(principle)}
           >
-            {principleNames[principle][locale]}
+            {principleNames[principle]}
           </ToggleChip>
         ))}
       </div>

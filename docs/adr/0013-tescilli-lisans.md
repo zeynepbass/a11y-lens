@@ -8,7 +8,7 @@ Proje ilk olarak MIT ile yayımlandı. Hak sahibi, diğer projesi Salonify ile a
 
 ## Karar
 
-`LICENSE` dosyası Salonify lisans metniyle değiştirildi. Bütün paketler `private` yapıldı ve `SEE LICENSE IN LICENSE` alanını taşır. Arayüz, eklenti, CLI, iş akışları, belgeler ve betik çıktıları Türkçedir; İngilizce yalnızca seçilebilen ikinci arayüz dilidir.
+`LICENSE` dosyası Salonify lisans metniyle değiştirildi. Bütün paketler `private` yapıldı ve `SEE LICENSE IN LICENSE` alanını taşır. Arayüz, eklenti, CLI, iş akışları, belgeler ve betik çıktıları Türkçedir. İngilizce arayüzün kaldırılması için bkz. [ADR 0014](0014-yalniz-turkce.md).
 
 ## Sonuçlar
 

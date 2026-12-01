@@ -13,7 +13,6 @@ import {
   exampleFor,
   findCriterion,
   findRule,
-  isLocale,
   principleOf,
   resolveRule,
   ruleCatalog,
@@ -68,18 +67,13 @@ describe('rule catalog', () => {
     },
   );
 
-  it.each(ruleCatalog.map((rule) => [rule.id, rule] as const))(
-    '%s is complete in both languages',
-    (_id, rule) => {
-      expect(rule.title.tr.length).toBeGreaterThan(5);
-      expect(rule.title.en.length).toBeGreaterThan(5);
-      expect(rule.explanation.tr.length).toBeGreaterThan(10);
-      expect(rule.explanation.en.length).toBeGreaterThan(10);
-      expect(rule.groups.length).toBeGreaterThan(0);
-      expect(rule.example).not.toBe('');
-      for (const number of rule.criteria) expect(findCriterion(number)).toBeDefined();
-    },
-  );
+  it.each(ruleCatalog.map((rule) => [rule.id, rule] as const))('%s is complete', (_id, rule) => {
+    expect(rule.title.length).toBeGreaterThan(5);
+    expect(rule.explanation.length).toBeGreaterThan(10);
+    expect(rule.groups.length).toBeGreaterThan(0);
+    expect(rule.example).not.toBe('');
+    for (const number of rule.criteria) expect(findCriterion(number)).toBeDefined();
+  });
 
   it('has unique identifiers', () => {
     expect(new Set(ruleCatalog.map((rule) => rule.id)).size).toBe(ruleCatalog.length);
@@ -87,12 +81,11 @@ describe('rule catalog', () => {
 
   it('builds a definition for unknown rules', () => {
     const rule = resolveRule('future-rule', {
-      help: 'Help',
-      description: 'Description',
       tags: ['wcag258'],
     });
+    expect(rule.title).toBe('Katalogda olmayan kural: future-rule');
     expect(rule).toMatchObject({ criteria: ['2.5.8'], bestPractice: false });
-    expect(resolveRule('x', { help: 'h', description: 'd', tags: [] })).toMatchObject({
+    expect(resolveRule('x', { tags: [] })).toMatchObject({
       criteria: ['4.1.2'],
       bestPractice: true,
     });
@@ -106,19 +99,13 @@ describe('rule catalog', () => {
 
 describe('labels', () => {
   it('names every group and category', () => {
-    for (const group of affectedGroups) expect(affectedGroupNames[group].tr).toBeTruthy();
-    for (const category of categories) expect(categoryNames[category].en).toBeTruthy();
+    for (const group of affectedGroups) expect(affectedGroupNames[group]).toBeTruthy();
+    for (const category of categories) expect(categoryNames[category]).toBeTruthy();
   });
 
   it('orders and reads severities', () => {
     expect(compareSeverity('critical', 'minor')).toBeLessThan(0);
     expect(severityFromImpact('serious')).toBe('serious');
     expect(severityFromImpact(null)).toBe('moderate');
-  });
-
-  it('recognizes locales', () => {
-    expect(isLocale('tr')).toBe(true);
-    expect(isLocale('de')).toBe(false);
-    expect(isLocale(3)).toBe(false);
   });
 });

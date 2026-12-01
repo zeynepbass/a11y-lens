@@ -110,11 +110,7 @@ export const issueFromViolation = (violation: AxeViolation): Issue => {
 };
 
 export const issueFromFinding = (finding: LensFinding): Issue => {
-  const rule = resolveRule(finding.ruleId, {
-    help: finding.ruleId,
-    description: finding.ruleId,
-    tags: [],
-  });
+  const rule = resolveRule(finding.ruleId, { tags: [] });
   return {
     ruleId: finding.ruleId,
     severity: finding.severity,

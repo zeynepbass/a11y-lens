@@ -54,7 +54,7 @@ export const runCli = async (
       colorScheme: options.colorScheme,
       screenshots: options.format !== 'text',
     });
-    const text = formatReport(report, options.format, options.locale);
+    const text = formatReport(report, options.format);
     if (options.output === undefined) writeOut(text);
     else {
       await environment.writeFile(options.output, text);

@@ -1,12 +1,10 @@
-import type { Locale } from '@a11y-lens/core';
 import { Button, TextField } from '@a11y-lens/ui';
 import { useEffect, useState, type FormEvent } from 'react';
 import { defaultWebUrl, normalizeWebUrl } from '../shared/web-url';
 import { loadWebUrl, saveWebUrl } from './settings-storage';
 import { texts } from './texts';
 
-export const Settings = ({ locale }: { locale: Locale }) => {
-  const text = texts[locale];
+export const Settings = () => {
   const [value, setValue] = useState(defaultWebUrl);
   const [status, setStatus] = useState<'editing' | 'invalid' | 'saved'>('editing');
 
@@ -32,20 +30,20 @@ export const Settings = ({ locale }: { locale: Locale }) => {
 
   return (
     <details className="panel__settings">
-      <summary>{text.settings}</summary>
+      <summary>{texts.settings}</summary>
       <form onSubmit={submit} noValidate>
         <TextField
-          label={text.webUrl}
+          label={texts.webUrl}
           type="url"
           value={value}
-          error={status === 'invalid' ? text.webUrlError : undefined}
+          error={status === 'invalid' ? texts.webUrlError : undefined}
           onChange={(event) => {
             setValue(event.target.value);
             setStatus('editing');
           }}
         />
-        <Button type="submit">{text.save}</Button>
-        <p role="status">{status === 'saved' ? text.saved : ''}</p>
+        <Button type="submit">{texts.save}</Button>
+        <p role="status">{status === 'saved' ? texts.saved : ''}</p>
       </form>
     </details>
   );

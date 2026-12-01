@@ -2,7 +2,7 @@
 
 import { principleNames, type Report } from '@a11y-lens/core';
 import { Notice } from '@a11y-lens/ui';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useReportStore } from '@/client/stores';
 import { filterIssues, groupByPrinciple } from './filter-issues';
@@ -10,7 +10,6 @@ import { IssueCard } from './IssueCard';
 
 export const IssuesPanel = ({ report }: { report: Report }) => {
   const translate = useTranslations('issues');
-  const locale = useLocale();
   const severities = useReportStore((state) => state.severities);
   const principles = useReportStore((state) => state.principles);
   const includeBestPractices = useReportStore((state) => state.includeBestPractices);
@@ -38,7 +37,7 @@ export const IssuesPanel = ({ report }: { report: Report }) => {
             id={`principle-${group.principle}`}
             className="mt-8 mb-4 text-[length:var(--text-xl)] font-bold"
           >
-            {principleNames[group.principle][locale]}
+            {principleNames[group.principle]}
           </h2>
           <div className="grid grid-cols-1 gap-6">
             {group.issues.map((issue) => (

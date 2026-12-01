@@ -4,7 +4,7 @@ import { Notice, buttonClass } from '@a11y-lens/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useReportStore } from '@/client/stores';
-import { Link } from '@/i18n/navigation';
+import Link from 'next/link';
 import { ReportHeader } from './ReportHeader';
 import { ReportSummary } from './ReportSummary';
 import { ReportTabs } from './ReportTabs';

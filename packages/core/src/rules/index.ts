@@ -28,7 +28,7 @@ const rulesById = new Map(ruleCatalog.map((rule) => [rule.id, rule]));
 
 export const findRule = (id: string): RuleDefinition | undefined => rulesById.get(id);
 
-export type RuleFallback = Readonly<{ help: string; description: string; tags: readonly string[] }>;
+export type RuleFallback = Readonly<{ tags: readonly string[] }>;
 
 export const resolveRule = (id: string, fallback: RuleFallback): RuleDefinition => {
   const known = rulesById.get(id);
@@ -40,8 +40,8 @@ export const resolveRule = (id: string, fallback: RuleFallback): RuleDefinition 
     criteria: criteria.length > 0 ? criteria : ['4.1.2'],
     bestPractice: criteria.length === 0,
     groups: ['blind'],
-    title: { tr: fallback.help, en: fallback.help },
-    explanation: { tr: fallback.description, en: fallback.description },
+    title: `Katalogda olmayan kural: ${id}`,
+    explanation: 'Bu kuralın açıklaması henüz katalogda yok.',
     example: '',
   };
 };

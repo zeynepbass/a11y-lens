@@ -14,12 +14,8 @@ import { renderWithProviders } from './support';
 
 const navigation = vi.hoisted(() => ({ search: '', push: vi.fn() }));
 
-vi.mock('next/navigation', () => ({
-  useSearchParams: () => new URLSearchParams(navigation.search),
-}));
-
-vi.mock('../src/i18n/navigation', () => ({
-  Link: ({
+vi.mock('next/link', () => ({
+  default: ({
     href,
     children,
     className,
@@ -32,6 +28,10 @@ vi.mock('../src/i18n/navigation', () => ({
       {children}
     </a>
   ),
+}));
+
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams(navigation.search),
   useRouter: () => ({ push: navigation.push }),
   usePathname: () => '/',
 }));
@@ -57,7 +57,7 @@ const fullReport = (id = 'full'): Report =>
         severity: 'serious',
         category: 'contrast',
         criteria: ['1.4.3'],
-        title: { tr: 'Metin kontrastı yetersiz', en: 'Text contrast is too low' },
+        title: 'Metin kontrastı yetersiz',
         nodes: ['#999999', '#999999', '#808080'].map((foreground) => ({
           selector: 'p',
           html: '<p>',
@@ -76,7 +76,7 @@ const fullReport = (id = 'full'): Report =>
         severity: 'moderate',
         principle: 'operable',
         bestPractice: true,
-        title: { tr: 'İçerik bölge dışında', en: 'Outside' },
+        title: 'İçerik bölge dışında',
         nodes: [{ selector: 'div', html: '<div>' }],
       }),
     ],

@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildReport } from '../../../packages/core/test/builders';
 import type * as ScanStream from '../src/client/scan-stream';
 import { ScanFailure } from '../src/client/scan-stream';
-import { LanguageLinks } from '../src/components/layout/LanguageLinks';
 import { NavLinks } from '../src/components/layout/NavLinks';
 import { ThemeSelect } from '../src/components/layout/ThemeSelect';
 import { SampleList } from '../src/components/scan/SampleList';
@@ -19,12 +18,15 @@ vi.mock('../src/client/scan-stream', async (importOriginal) => ({
   requestScan: mocks.requestScan,
 }));
 
-vi.mock('../src/i18n/navigation', () => ({
-  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+vi.mock('next/link', () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>
   ),
+}));
+
+vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mocks.push }),
   usePathname: () => '/history',
 }));
@@ -88,7 +90,7 @@ describe('ScanWorkspace', () => {
 });
 
 describe('layout', () => {
-  it('marks the current page and language', async () => {
+  it('marks the current page', async () => {
     renderWithProviders(
       <>
         <NavLinks
@@ -97,12 +99,10 @@ describe('layout', () => {
             { href: '/history', label: 'Geçmiş' },
           ]}
         />
-        <LanguageLinks label="Dil" />
       </>,
     );
     expect(screen.getByRole('link', { name: 'Geçmiş' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Denetle' })).not.toHaveAttribute('aria-current');
-    expect(screen.getByRole('link', { name: 'Türkçe' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('changes the theme', async () => {
