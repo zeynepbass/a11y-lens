@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const threshold = 95;
 const port = Number(process.env.SELF_AUDIT_PORT ?? 3400);
 const origin = `http://localhost:${port}`;
-const pages = ['/', '/en', '/history', '/method', '/report', '/compare'];
+const pages = ['/', '/history', '/method', '/report', '/compare'];
 const cli = join('packages', 'cli', 'dist', 'index.js');
 const badgePath = join('docs', 'badges', 'self-audit.json');
 

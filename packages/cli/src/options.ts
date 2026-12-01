@@ -1,5 +1,4 @@
 import { parseArgs } from 'node:util';
-import { isLocale, type Locale } from '@a11y-lens/core';
 
 export const outputFormats = ['text', 'json', 'html'] as const;
 export type OutputFormat = (typeof outputFormats)[number];
@@ -9,7 +8,6 @@ export type CliOptions = Readonly<{
   threshold: number;
   format: OutputFormat;
   output: string | undefined;
-  locale: Locale;
   timeoutMs: number;
   colorScheme: 'light' | 'dark';
 }>;
@@ -41,7 +39,6 @@ const readArguments = (argv: readonly string[]) =>
       threshold: { type: 'string', default: '0' },
       format: { type: 'string', default: 'text' },
       output: { type: 'string', short: 'o' },
-      locale: { type: 'string', default: 'tr' },
       timeout: { type: 'string', default: '60' },
       dark: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
@@ -53,8 +50,8 @@ export const parseCommand = (argv: readonly string[]): ParsedCommand => {
   let parsed: ReturnType<typeof readArguments>;
   try {
     parsed = readArguments(argv);
-  } catch (error) {
-    return invalid(error instanceof Error ? error.message : 'Geçersiz seçenek');
+  } catch {
+    return invalid('Bilinmeyen ya da değeri eksik bir seçenek var');
   }
   const { values, positionals } = parsed;
   if (values.help) return { kind: 'help' };
@@ -68,7 +65,6 @@ export const parseCommand = (argv: readonly string[]): ParsedCommand => {
   if (timeout === undefined) return invalid('--timeout 1 ile 600 saniye arasında olmalıdır');
   if (!isFormat(values.format))
     return invalid(`--format şunlardan biri olmalıdır: ${outputFormats.join(', ')}`);
-  if (!isLocale(values.locale)) return invalid('--locale tr ya da en olmalıdır');
   const url = normalizeTarget(target);
   if (!URL.canParse(url)) return invalid(`Geçerli bir adres değil: ${target}`);
 
@@ -79,7 +75,6 @@ export const parseCommand = (argv: readonly string[]): ParsedCommand => {
       threshold,
       format: values.format,
       output: values.output,
-      locale: values.locale,
       timeoutMs: timeout * 1000,
       colorScheme: values.dark ? 'dark' : 'light',
     },
@@ -91,7 +86,6 @@ export const usage = `a11y-lens <adres> [seçenekler]
   --threshold <0-100>        skor daha düşükse 1 koduyla çıkar
   --format <text|json|html>  çıktı biçimi
   --output, -o <dosya>       raporu dosyaya yazar
-  --locale <tr|en>           rapor dili, varsayılan tr
   --timeout <saniye>         süre sınırı, varsayılan 60
   --dark                     koyu renk düzeniyle tarar
   --help, -h                 bu yardımı gösterir

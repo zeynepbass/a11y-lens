@@ -60,7 +60,7 @@ beforeEach(() => {
 const scanWith = async (withIssues: boolean) => {
   executeScript.mockResolvedValue([{ result: rawAudit(withIssues) }]);
   const user = userEvent.setup();
-  render(<Panel locale="tr" />);
+  render(<Panel />);
   await user.click(screen.getByRole('button', { name: 'Bu sekmeyi tara' }));
   await screen.findByRole('button', { name: 'Yeniden tara' });
   return user;
@@ -104,14 +104,14 @@ describe('Panel', () => {
   it('explains pages that cannot be scanned', async () => {
     executeScript.mockRejectedValue(new Error('denied'));
     const user = userEvent.setup();
-    render(<Panel locale="en" />);
-    await user.click(screen.getByRole('button', { name: 'Scan this tab' }));
-    expect(await screen.findByText('This page could not be scanned')).toBeInTheDocument();
+    render(<Panel />);
+    await user.click(screen.getByRole('button', { name: 'Bu sekmeyi tara' }));
+    expect(await screen.findByText('Bu sayfa taranamadı')).toBeInTheDocument();
   });
 
   it('saves a valid web address', async () => {
     const user = userEvent.setup();
-    render(<Panel locale="tr" />);
+    render(<Panel />);
     await user.click(screen.getByText('Ayarlar'));
     const field = screen.getByLabelText('Web uygulamasının adresi');
     await user.clear(field);

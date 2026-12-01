@@ -10,10 +10,10 @@ import {
 } from '@a11y-lens/core';
 import { Notice, ScoreRing, SeverityBadge, buttonClass } from '@a11y-lens/ui';
 import { useQuery } from '@tanstack/react-query';
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { loadReport } from '@/client/report-storage';
-import { Link } from '@/i18n/navigation';
+import Link from 'next/link';
 
 const sections = ['fixed', 'introduced', 'worsened', 'improved', 'unchanged'] as const;
 
@@ -54,7 +54,6 @@ const ReportColumn = ({ report, label }: { report: Report; label: string }) => {
 
 const ChangeList = ({ changes }: { changes: readonly IssueChange[] }) => {
   const translate = useTranslations('compare');
-  const locale = useLocale();
   if (changes.length === 0) return <p className="mt-2">{translate('none')}</p>;
   return (
     <ul className="mt-3 grid gap-3">
@@ -63,8 +62,8 @@ const ChangeList = ({ changes }: { changes: readonly IssueChange[] }) => {
           key={issue.ruleId}
           className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3"
         >
-          <SeverityBadge severity={issue.severity} label={severityNames[issue.severity][locale]} />
-          <span className="min-w-0 flex-1 basis-60">{issue.title[locale]}</span>
+          <SeverityBadge severity={issue.severity} label={severityNames[issue.severity]} />
+          <span className="min-w-0 flex-1 basis-60">{issue.title}</span>
           <span className="font-mono">{translate('change', { before, after })}</span>
         </li>
       ))}

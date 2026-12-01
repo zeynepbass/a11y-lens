@@ -8,8 +8,8 @@ export const buildIssue = (overrides: Partial<Issue> = {}): Issue => ({
   criteria: ['1.1.1'],
   bestPractice: false,
   groups: ['blind', 'cognitive'],
-  title: { tr: 'Görselin alternatif metni yok', en: 'Image has no alternative text' },
-  explanation: { tr: 'Açıklama', en: 'Explanation' },
+  title: 'Görselin alternatif metni yok',
+  explanation: 'Açıklama',
   example: '<img alt="x">',
   count: 1,
   nodes: [{ selector: 'img', html: '<img src="a.jpg">', fix: '<img src="a.jpg" alt="…">' }],
@@ -19,7 +19,7 @@ export const buildIssue = (overrides: Partial<Issue> = {}): Issue => ({
 export const buildReport = (overrides: Partial<Report> = {}): Report => {
   const issues = overrides.issues ?? [buildIssue()];
   return {
-    version: 1,
+    version: 2,
     id: 'report-1',
     source: 'web',
     url: 'https://example.com/',

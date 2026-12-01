@@ -140,7 +140,7 @@ const inspect = async (
   const issues = screenshot ? await attachSnapshots(context, screenshot, ordered) : ordered;
 
   return {
-    version: 1,
+    version: 2,
     id: randomUUID(),
     source,
     url: finalUrl,

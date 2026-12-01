@@ -38,8 +38,8 @@ export const issueSchema = z.object({
   criteria: z.array(z.string()),
   bestPractice: z.boolean(),
   groups: z.array(z.enum(affectedGroups)),
-  title: z.object({ tr: z.string(), en: z.string() }),
-  explanation: z.object({ tr: z.string(), en: z.string() }),
+  title: z.string(),
+  explanation: z.string(),
   example: z.string(),
   count: z.number().int().positive(),
   nodes: z.array(issueNodeSchema),
@@ -91,7 +91,7 @@ export const screenshotSchema = z.object({
 });
 
 export const reportSchema = z.object({
-  version: z.literal(1),
+  version: z.literal(2),
   id: z.string(),
   source: z.enum(['web', 'extension', 'cli']),
   url: z.string(),

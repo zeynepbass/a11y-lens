@@ -1,4 +1,4 @@
-import { severityNames, toShareHash, type Issue, type Locale, type Report } from '@a11y-lens/core';
+import { severityNames, toShareHash, type Issue, type Report } from '@a11y-lens/core';
 import { Button, Notice, ScoreRing } from '@a11y-lens/ui';
 import { useState } from 'react';
 import type { HighlightTarget } from '../content/highlighter';
@@ -11,10 +11,10 @@ import { texts } from './texts';
 type State =
   Readonly<{ kind: 'idle' | 'scanning' | 'failed' }> | Readonly<{ kind: 'done'; report: Report }>;
 
-const toTarget = (issue: Issue, selector: string, locale: Locale): HighlightTarget => ({
+const toTarget = (issue: Issue, selector: string): HighlightTarget => ({
   selector,
   severity: issue.severity,
-  label: `${severityNames[issue.severity][locale]}: ${issue.title[locale]}`,
+  label: `${severityNames[issue.severity]}: ${issue.title}`,
 });
 
 const openOnWeb = async (report: Report): Promise<void> => {
@@ -22,8 +22,7 @@ const openOnWeb = async (report: Report): Promise<void> => {
   await chrome.tabs.create({ url: `${webUrl}/report${toShareHash(report)}` });
 };
 
-export const Panel = ({ locale }: { locale: Locale }) => {
-  const text = texts[locale];
+export const Panel = () => {
   const [state, setState] = useState<State>({ kind: 'idle' });
 
   const scan = async (): Promise<void> => {
@@ -41,57 +40,56 @@ export const Panel = ({ locale }: { locale: Locale }) => {
 
   const showAll = (report: Report): void => {
     const targets = report.issues.flatMap((issue) =>
-      issue.nodes.map((node) => toTarget(issue, node.selector, locale)),
+      issue.nodes.map((node) => toTarget(issue, node.selector)),
     );
     guard(highlightAll(targets));
   };
 
   return (
     <main className="panel">
-      <h1>{text.title}</h1>
+      <h1>{texts.title}</h1>
       <Button variant="primary" unavailable={state.kind === 'scanning'} onClick={() => void scan()}>
-        {state.kind === 'done' ? text.rescan : text.scan}
+        {state.kind === 'done' ? texts.rescan : texts.scan}
       </Button>
       <p role="status">
-        {state.kind === 'scanning' ? text.scanning : ''}
-        {state.kind === 'done' ? text.issues(state.report.issues.length) : ''}
+        {state.kind === 'scanning' ? texts.scanning : ''}
+        {state.kind === 'done' ? texts.issues(state.report.issues.length) : ''}
       </p>
       {state.kind === 'failed' ? (
-        <Notice tone="error" title={text.failed}>
-          <p>{text.failedText}</p>
+        <Notice tone="error" title={texts.failed}>
+          <p>{texts.failedText}</p>
         </Notice>
       ) : null}
       {state.kind === 'done' ? (
         <>
-          <section className="panel__score" aria-label={text.score(state.report.score.value)}>
+          <section className="panel__score" aria-label={texts.score(state.report.score.value)}>
             <ScoreRing
               value={state.report.score.value}
-              label={text.score(state.report.score.value)}
-              caption={text.caption}
+              label={texts.score(state.report.score.value)}
+              caption={texts.caption}
               size={132}
             />
             <div className="panel__actions">
-              <Button onClick={() => showAll(state.report)}>{text.highlight}</Button>
-              <Button onClick={() => guard(removeHighlights())}>{text.clear}</Button>
+              <Button onClick={() => showAll(state.report)}>{texts.highlight}</Button>
+              <Button onClick={() => guard(removeHighlights())}>{texts.clear}</Button>
               <Button variant="primary" onClick={() => guard(openOnWeb(state.report))}>
-                {text.open}
+                {texts.open}
               </Button>
             </div>
           </section>
-          {state.report.issues.length === 0 ? <Notice tone="success" title={text.clean} /> : null}
+          {state.report.issues.length === 0 ? <Notice tone="success" title={texts.clean} /> : null}
           <ul className="panel__issues">
             {state.report.issues.map((issue) => (
               <IssueItem
                 key={issue.ruleId}
                 issue={issue}
-                locale={locale}
-                onShow={(selector) => guard(highlightOne(toTarget(issue, selector, locale)))}
+                onShow={(selector) => guard(highlightOne(toTarget(issue, selector)))}
               />
             ))}
           </ul>
         </>
       ) : null}
-      <Settings locale={locale} />
+      <Settings />
     </main>
   );
 };

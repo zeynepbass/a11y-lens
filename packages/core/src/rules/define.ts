@@ -1,6 +1,5 @@
 import { affectedGroups, type AffectedGroup } from '../affected-groups';
 import type { Category } from '../category';
-import type { LocalizedText } from '../localized';
 
 export type RuleDefinition = Readonly<{
   id: string;
@@ -8,16 +7,15 @@ export type RuleDefinition = Readonly<{
   criteria: readonly string[];
   bestPractice: boolean;
   groups: readonly AffectedGroup[];
-  title: LocalizedText;
-  explanation: LocalizedText;
+  title: string;
+  explanation: string;
   example: string;
 }>;
 
 type RuleInput = Readonly<{
   criteria: string;
   groups: string;
-  tr: readonly [title: string, explanation: string];
-  en: readonly [title: string, explanation: string];
+  text: readonly [title: string, explanation: string];
   example: string;
   bestPractice?: boolean;
 }>;
@@ -35,7 +33,7 @@ export const defineRules = (
     criteria: input.criteria.split(' '),
     bestPractice: input.bestPractice ?? false,
     groups: input.groups.split(' ').filter(isGroup),
-    title: { tr: input.tr[0], en: input.en[0] },
-    explanation: { tr: input.tr[1], en: input.en[1] },
+    title: input.text[0],
+    explanation: input.text[1],
     example: input.example,
   }));

@@ -36,7 +36,7 @@ export const Severities: StoryObj = {
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {severities.map((severity) => (
-        <SeverityBadge key={severity} severity={severity} label={severityNames[severity].tr} />
+        <SeverityBadge key={severity} severity={severity} label={severityNames[severity]} />
       ))}
     </div>
   ),

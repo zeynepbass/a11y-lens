@@ -2,7 +2,6 @@ import { fromShareHash, reportSchema, toShareHash } from '@a11y-lens/core';
 import { describe, expect, it } from 'vitest';
 import { rawAuditSchema, toReport } from '../src/shared/audit';
 import { defaultWebUrl, normalizeWebUrl } from '../src/shared/web-url';
-import { defaultLocale, texts } from '../src/panel/texts';
 
 const box = { x: 0, y: 0, width: 10, height: 10 };
 
@@ -75,12 +74,5 @@ describe('normalizeWebUrl', () => {
 
   it('has a local default', () => {
     expect(normalizeWebUrl(defaultWebUrl)).toBe(defaultWebUrl);
-  });
-});
-
-describe('texts', () => {
-  it('is turkish by default and complete in both languages', () => {
-    expect(defaultLocale).toBe('tr');
-    expect(Object.keys(texts.tr)).toEqual(Object.keys(texts.en));
   });
 });

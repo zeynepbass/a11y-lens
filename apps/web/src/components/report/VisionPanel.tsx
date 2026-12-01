@@ -9,7 +9,7 @@ import {
   type VisionType,
 } from '@a11y-lens/core';
 import { Notice } from '@a11y-lens/ui';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
 const filterId = (type: VisionType): string => `vision-${type}`;
@@ -27,14 +27,13 @@ const VisionFilters = () => (
 export const VisionPanel = ({ report }: { report: Report }) => {
   const translate = useTranslations('vision');
   const reportText = useTranslations('report');
-  const locale = useLocale();
   const name = useId();
   const [selected, setSelected] = useState<VisionType>('protanopia');
 
   if (!report.screenshot) return <Notice title={reportText('noScreenshot')} />;
 
   const { dataUrl } = report.screenshot;
-  const selectedName = visionNames[selected][locale];
+  const selectedName = visionNames[selected];
 
   return (
     <section aria-labelledby="vision-title" className="grid grid-cols-1 gap-6">
@@ -59,9 +58,9 @@ export const VisionPanel = ({ report }: { report: Report }) => {
                 className="mt-1 size-5 flex-none accent-accent"
               />
               <span>
-                <strong>{visionNames[type][locale]}</strong>
+                <strong>{visionNames[type]}</strong>
                 <br />
-                {visionDescriptions[type][locale]}
+                {visionDescriptions[type]}
               </span>
             </label>
           ))}

@@ -1,16 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectNoViolations, scanSample } from './support';
 
-const paths = [
-  '/',
-  '/en',
-  '/history',
-  '/method',
-  '/en/method',
-  '/compare',
-  '/report',
-  '/missing-page',
-];
+const paths = ['/', '/history', '/method', '/en/method', '/compare', '/report', '/missing-page'];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {

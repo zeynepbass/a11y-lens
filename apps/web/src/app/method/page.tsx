@@ -3,7 +3,6 @@ import {
   calculateScore,
   criteria,
   decayConstant,
-  isLocale,
   ruleCatalog,
   severities,
   severityNames,
@@ -11,15 +10,10 @@ import {
 } from '@a11y-lens/core';
 import { SeverityBadge } from '@a11y-lens/ui';
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
-export const generateMetadata = async ({
-  params,
-}: PageProps<'/[locale]/method'>): Promise<Metadata> => {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const translate = await getTranslations({ locale, namespace: 'method' });
+export const generateMetadata = async (): Promise<Metadata> => {
+  const translate = await getTranslations('method');
   return { title: translate('title') };
 };
 
@@ -33,10 +27,7 @@ const coveredCriteria = criteria
 const scoreWithOne = (severity: (typeof severities)[number]): number =>
   calculateScore([{ severity, bestPractice: false, count: 1, principle: 'perceivable' }]).value;
 
-const MethodPage = async ({ params }: PageProps<'/[locale]/method'>) => {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  setRequestLocale(locale);
+const MethodPage = async () => {
   const translate = await getTranslations('method');
   const severityText = await getTranslations('report');
 
@@ -79,7 +70,7 @@ const MethodPage = async ({ params }: PageProps<'/[locale]/method'>) => {
             {severities.map((severity) => (
               <tr key={severity}>
                 <th scope="row">
-                  <SeverityBadge severity={severity} label={severityNames[severity][locale]} />
+                  <SeverityBadge severity={severity} label={severityNames[severity]} />
                 </th>
                 <td className="font-mono">{severityWeights[severity]}</td>
                 <td className="font-mono">{scoreWithOne(severity)}</td>
@@ -113,7 +104,7 @@ const MethodPage = async ({ params }: PageProps<'/[locale]/method'>) => {
                 <tr key={criterion.number}>
                   <th scope="row">
                     <a href={criterion.url}>
-                      {criterion.number} {criterion.name[locale]}
+                      {criterion.number} {criterion.name}
                     </a>
                   </th>
                   <td>{criterion.level}</td>

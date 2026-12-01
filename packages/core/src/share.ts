@@ -2,7 +2,7 @@ import lzString from 'lz-string';
 import { z } from 'zod';
 import type { Issue, Report } from './report';
 import { reportSchema } from './report';
-import { findRule } from './rules';
+import { findRule, resolveRule } from './rules';
 import { calculateScore } from './score';
 import { principleOf } from './wcag';
 
@@ -16,7 +16,6 @@ const compactIssueSchema = z.object({
   r: z.string(),
   s: z.enum(['critical', 'serious', 'moderate', 'minor']),
   c: z.number().int().positive(),
-  t: z.string().optional(),
   n: z.array(
     z.object({
       q: z.string(),
@@ -61,7 +60,6 @@ const toCompact = (report: Report): Compact => ({
     r: issue.ruleId,
     s: issue.severity,
     c: issue.count,
-    ...(findRule(issue.ruleId) ? {} : { t: issue.title.en }),
     n: issue.nodes.slice(0, sharedNodesPerIssue).map((node) => ({
       q: clip(node.selector, sharedHtmlLength),
       h: clip(node.html, sharedHtmlLength),
@@ -101,20 +99,18 @@ const restoreContrast = (
 };
 
 const restoreIssue = (compact: Compact['i'][number]): Issue => {
-  const rule = findRule(compact.r);
-  const title = rule?.title ?? { tr: compact.t ?? compact.r, en: compact.t ?? compact.r };
-  const criteria = [...(rule?.criteria ?? ['4.1.2'])];
+  const rule = resolveRule(compact.r, { tags: [] });
   return {
     ruleId: compact.r,
     severity: compact.s,
-    principle: principleOf(criteria),
-    category: rule?.category ?? 'structure',
-    criteria,
-    bestPractice: rule?.bestPractice ?? false,
-    groups: [...(rule?.groups ?? [])],
-    title,
-    explanation: rule?.explanation ?? title,
-    example: rule?.example ?? '',
+    principle: principleOf(rule.criteria),
+    category: rule.category,
+    criteria: [...rule.criteria],
+    bestPractice: findRule(compact.r)?.bestPractice ?? false,
+    groups: [...rule.groups],
+    title: rule.title,
+    explanation: rule.explanation,
+    example: rule.example,
     count: compact.c,
     nodes: compact.n.map((node) => {
       const contrast = restoreContrast(node.x);
@@ -126,7 +122,7 @@ const restoreIssue = (compact: Compact['i'][number]): Issue => {
 const fromCompact = (compact: Compact): Report => {
   const issues = compact.i.map(restoreIssue);
   return {
-    version: 1,
+    version: 2,
     id: 'shared',
     source: compact.o,
     url: compact.u,

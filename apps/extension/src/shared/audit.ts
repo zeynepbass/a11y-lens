@@ -41,7 +41,7 @@ export const toReport = (raw: RawAudit, id: string, scannedAt: string): Report =
     { ruleId: 'lens-mouse-only', severity: 'critical', nodes: raw.mouseOnly },
   ]);
   return {
-    version: 1,
+    version: 2,
     id,
     source: 'extension',
     url: raw.url,

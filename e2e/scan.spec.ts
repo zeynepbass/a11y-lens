@@ -145,7 +145,7 @@ test('exports json and standalone html', async ({ page }) => {
     await page.getByRole('button', { name }).click();
     return readFile(await (await pending).path(), 'utf8');
   };
-  expect(JSON.parse(await save('JSON indir'))).toMatchObject({ version: 1, title: 'Kuytu Kahve' });
+  expect(JSON.parse(await save('JSON indir'))).toMatchObject({ version: 2, title: 'Kuytu Kahve' });
   const html = await save('HTML indir');
   expect(html).toContain('<!doctype html>');
   expect(html).not.toContain('<script');
@@ -180,11 +180,11 @@ test('two scans can be compared and deleted', async ({ page }) => {
   await expect(boxes).toHaveCount(1);
 });
 
-test('the interface is available in english', async ({ page }) => {
+test('the interface is only available in turkish', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'English' }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Can everyone use your page?' }),
-  ).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.getByRole('link', { name: 'English' })).toHaveCount(0);
+  const response = await page.goto('/en');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 });

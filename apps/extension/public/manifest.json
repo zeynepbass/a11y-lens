@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "a11y-lens",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Açık sekmeyi WCAG 2.2 maddelerine göre denetler ve sorunlu öğeleri sayfada işaretler.",
   "minimum_chrome_version": "125",
   "permissions": ["activeTab", "scripting", "sidePanel", "storage"],

@@ -1,6 +1,6 @@
 import { buttonClass } from '@a11y-lens/ui';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import Link from 'next/link';
 
 const NotFound = async () => {
   const translate = await getTranslations('errors');

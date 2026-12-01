@@ -10,7 +10,6 @@ export * from './fix';
 export * from './focus';
 export * from './headings';
 export * from './html-report';
-export * from './localized';
 export * from './normalize';
 export * from './rate-limit';
 export * from './report';

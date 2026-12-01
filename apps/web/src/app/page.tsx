@@ -1,21 +1,17 @@
-import { isLocale, severities, severityNames } from '@a11y-lens/core';
+import { severities, severityNames } from '@a11y-lens/core';
 import { fixtures } from '@a11y-lens/fixtures';
 import { SeverityBadge } from '@a11y-lens/ui';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { SampleList } from '@/components/scan/SampleList';
 import { ScanWorkspace } from '@/components/scan/ScanWorkspace';
 
 const checks = ['contrast', 'alt', 'headings', 'keyboard', 'landmarks', 'forms'] as const;
 
-const HomePage = async ({ params }: PageProps<'/[locale]'>) => {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  setRequestLocale(locale);
+const HomePage = async () => {
   const translate = await getTranslations('home');
   const samples = fixtures.map((fixture) => ({
     id: fixture.id,
-    name: fixture.name[locale],
+    name: fixture.name,
     href: `/fixtures${fixture.path}`,
   }));
 
@@ -32,7 +28,7 @@ const HomePage = async ({ params }: PageProps<'/[locale]'>) => {
           <ul className="flex flex-wrap content-start gap-3 lg:justify-end">
             {severities.map((severity) => (
               <li key={severity}>
-                <SeverityBadge severity={severity} label={severityNames[severity][locale]} />
+                <SeverityBadge severity={severity} label={severityNames[severity]} />
               </li>
             ))}
           </ul>

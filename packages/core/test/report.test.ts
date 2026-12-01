@@ -141,7 +141,7 @@ describe('sharing', () => {
           },
         ],
       }),
-      buildIssue({ ruleId: 'future-rule', title: { tr: 'Yeni', en: 'New' } }),
+      buildIssue({ ruleId: 'future-rule', title: 'Yeni' }),
     ],
   });
 
@@ -154,7 +154,7 @@ describe('sharing', () => {
       'future-rule',
     ]);
     expect(restored?.issues[1]?.nodes[0]?.contrast?.foreground).toBe('#999999');
-    expect(restored?.issues[2]?.title.en).toBe('New');
+    expect(restored?.issues[2]?.title).toBe('Katalogda olmayan kural: future-rule');
     expect(restored?.headings).toEqual([{ level: 1, text: 'Merhaba', selector: '' }]);
     expect(reportSchema.safeParse(restored).success).toBe(true);
   });
@@ -221,7 +221,6 @@ describe('renderHtmlReport', () => {
           buildIssue({ ruleId: 'region', bestPractice: true, criteria: ['9.9.9'] }),
         ],
       }),
-      'tr',
     );
     expect(html).not.toContain('<script>');
     expect(html).toContain('&lt;img onerror=&quot;x&quot;&gt;');
@@ -235,14 +234,13 @@ describe('renderHtmlReport', () => {
       buildReport({
         issues: [buildIssue({ nodes: [{ selector: 'a', html: '<a>', snapshot: 'javascript:1' }] })],
       }),
-      'en',
     );
     expect(html).not.toContain('javascript:1');
   });
 
   it('celebrates clean pages', () => {
-    expect(renderHtmlReport(buildReport({ issues: [], title: '' }), 'en')).toContain(
-      'Automated checks found no issues.',
+    expect(renderHtmlReport(buildReport({ issues: [], title: '' }))).toContain(
+      'Otomatik denetimde sorun bulunmadı.',
     );
   });
 

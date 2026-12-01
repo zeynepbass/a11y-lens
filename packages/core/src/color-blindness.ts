@@ -1,32 +1,18 @@
-import type { LocalizedText } from './localized';
-
 export const visionTypes = ['protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia'] as const;
 export type VisionType = (typeof visionTypes)[number];
 
-export const visionNames: Readonly<Record<VisionType, LocalizedText>> = {
-  protanopia: { tr: 'Protanopi', en: 'Protanopia' },
-  deuteranopia: { tr: 'Deuteranopi', en: 'Deuteranopia' },
-  tritanopia: { tr: 'Tritanopi', en: 'Tritanopia' },
-  achromatopsia: { tr: 'Akromatopsi', en: 'Achromatopsia' },
+export const visionNames: Readonly<Record<VisionType, string>> = {
+  protanopia: 'Protanopi',
+  deuteranopia: 'Deuteranopi',
+  tritanopia: 'Tritanopi',
+  achromatopsia: 'Akromatopsi',
 };
 
-export const visionDescriptions: Readonly<Record<VisionType, LocalizedText>> = {
-  protanopia: {
-    tr: 'Kırmızı ışığa duyarlı koniler çalışmaz; kırmızılar koyulaşır.',
-    en: 'Red-sensitive cones are missing; reds appear darker.',
-  },
-  deuteranopia: {
-    tr: 'Yeşil ışığa duyarlı koniler çalışmaz; en yaygın renk körlüğüdür.',
-    en: 'Green-sensitive cones are missing; the most common form.',
-  },
-  tritanopia: {
-    tr: 'Mavi ışığa duyarlı koniler çalışmaz; mavi ve sarı karışır.',
-    en: 'Blue-sensitive cones are missing; blue and yellow are confused.',
-  },
-  achromatopsia: {
-    tr: 'Renkler hiç algılanmaz; yalnızca açıklık farkı görülür.',
-    en: 'No color is perceived; only differences in lightness remain.',
-  },
+export const visionDescriptions: Readonly<Record<VisionType, string>> = {
+  protanopia: 'Kırmızı ışığa duyarlı koniler çalışmaz; kırmızılar koyulaşır.',
+  deuteranopia: 'Yeşil ışığa duyarlı koniler çalışmaz; en yaygın renk körlüğüdür.',
+  tritanopia: 'Mavi ışığa duyarlı koniler çalışmaz; mavi ve sarı karışır.',
+  achromatopsia: 'Renkler hiç algılanmaz; yalnızca açıklık farkı görülür.',
 };
 
 type Matrix = readonly number[];
