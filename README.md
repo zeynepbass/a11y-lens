@@ -102,8 +102,8 @@ skor = round(100 × e^(−ceza / 60))
 ## Chrome eklentisi
 
 1. [Releases](https://github.com/zeynepbass/a11y-lens/releases/latest) sayfasından `a11y-lens-extension.zip` dosyasını indirip açın.
-2. `chrome://extensions` adresine gidin ve **Developer mode** seçeneğini açın.
-3. **Load unpacked** düğmesine basıp `a11y-lens-extension` klasörünü seçin.
+2. `chrome://extensions` adresine gidin ve **Geliştirici modu** seçeneğini açın.
+3. **Paketlenmemiş öğe yükle** düğmesine basıp `a11y-lens-extension` klasörünü seçin.
 4. Denetlemek istediğiniz sekmede araç çubuğundaki a11y-lens simgesine tıklayın ve **Bu sekmeyi tara** düğmesine basın.
 
 Eklenti sorunları yan panelde listeler, sayfada işaretler ve **Raporu web’de aç** ile özeti web uygulamasına taşır. Web adresi panelin Ayarlar bölümünden değiştirilir. Eklenti yalnızca `activeTab`, `scripting`, `sidePanel` ve `storage` izinlerini ister. Klavye yürüyüşü web ve CLI sürümlerindedir.
@@ -124,7 +124,6 @@ Depo içinden `pnpm scan <url>` kullanılabilir.
 | `--threshold <0-100>`         | Skor bu değerin altındaysa çıkış kodu 1 olur |
 | `--format <text\|json\|html>` | Çıktı biçimi                                 |
 | `--output`, `-o <dosya>`      | Raporu dosyaya yazar                         |
-| `--locale <tr\|en>`           | Rapor dili                                   |
 | `--timeout <saniye>`          | Süre sınırı, varsayılan 60                   |
 | `--dark`                      | Koyu renk düzeniyle tarar                    |
 
