@@ -2,7 +2,7 @@
   "name": "@a11y-lens/browser-data",
   "version": "1.0.2",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "author": "Zeynep Baş",
   "main": "./dist/unpacker/agents.js"
 }

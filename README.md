@@ -6,7 +6,7 @@ Bir web sayfasını gerçek bir tarayıcıda açıp WCAG 2.2 maddelerine göre d
 [![Öz denetim](https://github.com/zeynepbass/a11y-lens/actions/workflows/self-audit.yml/badge.svg)](https://github.com/zeynepbass/a11y-lens/actions/workflows/self-audit.yml)
 [![Öz denetim skoru](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzeynepbass%2Fa11y-lens%2Fmain%2Fdocs%2Fbadges%2Fself-audit.json)](scripts/self-audit.mjs)
 [![Kapsam](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzeynepbass%2Fa11y-lens%2Fmain%2Fdocs%2Fbadges%2Fcoverage.json)](scripts/coverage-badge.mjs)
-[![Lisans: tüm hakları saklıdır](https://img.shields.io/badge/lisans-tescilli-1f4fd8)](LICENSE)
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-1f4fd8)](LICENSE)
 
 ![Kuytu Kahve örnek sayfasının denetim raporu](docs/screenshots/report-light.png)
 
@@ -253,10 +253,12 @@ scripts/          Denetim ve üretim betikleri
 - [0011. Yorumsuz kod ve temizlik denetimi](docs/adr/0011-yorumsuz-kod.md)
 - [0012. Bellek içi hız ve eşzamanlılık sınırı](docs/adr/0012-hiz-siniri.md)
 - [0013. Tescilli lisans ve Türkçe öncelik](docs/adr/0013-tescilli-lisans.md)
+- [0014. Yalnızca Türkçe arayüz](docs/adr/0014-yalniz-turkce.md)
+- [0015. MIT lisansına dönüş](docs/adr/0015-mit-lisans.md)
 
 ## Lisans
 
-Telif Hakkı (c) 2026 Zeynep Baş. Tüm hakları saklıdır. Yazılım tescillidir; kullanım izni talepleri hak sahibine yazılı olarak iletilmelidir. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
+a11y-lens [MIT lisansı](LICENSE) ile dağıtılır. Telif Hakkı (c) 2026 Zeynep Baş.
 
 Üçüncü taraf bileşenler kendi lisanslarına tabidir.
 

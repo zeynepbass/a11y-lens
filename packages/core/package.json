@@ -2,7 +2,7 @@
   "name": "@a11y-lens/core",
   "version": "1.0.2",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "author": "Zeynep Baş",
   "type": "module",
   "exports": {

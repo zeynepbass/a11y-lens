@@ -1,6 +1,6 @@
 # 0013. Tescilli lisans ve Türkçe öncelik
 
-Durum: kabul edildi
+Durum: lisans kısmı [ADR 0015](0015-mit-lisans.md) ile değişti; Türkçe öncelik geçerli
 
 ## Bağlam
 
