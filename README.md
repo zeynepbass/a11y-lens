@@ -253,7 +253,7 @@ scripts/          Denetim ve üretim betikleri
 - [0011. Yorumsuz kod ve temizlik denetimi](docs/adr/0011-yorumsuz-kod.md)
 - [0012. Bellek içi hız ve eşzamanlılık sınırı](docs/adr/0012-hiz-siniri.md)
 - [0013. Tescilli lisans ve Türkçe öncelik](docs/adr/0013-tescilli-lisans.md)
-- [0014. Yalnızca Türkçe](docs/adr/0014-yalniz-turkce.md)
+- [0014. Yalnızca Türkçe arayüz](docs/adr/0014-yalniz-turkce.md)
 - [0015. MIT lisansına dönüş](docs/adr/0015-mit-lisans.md)
 
 ## Lisans
